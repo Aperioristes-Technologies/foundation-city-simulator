@@ -24,7 +24,7 @@ People who are born here did not choose these rules. So the city asks them.
 
 - **Do no harm to any living being.** Farming and fishing for food are allowed until food can be made without animals, for example with lab-grown meat or a food replicator.
 - **No weapons.** Nobody in the city owns or carries one. Security teams carry stun devices only, never firearms. (switch)
-- **Practise your faith freely, and leave others free.** Nobody tries to convert others, and nothing is forced on anyone. No ritual may harm, threaten or pressure a person or an animal. The founders do not accept Satanism.
+- **Practise your faith freely, and leave others free.** Nobody tries to convert others, and nothing is forced on anyone. No ritual or group practice may harm, threaten or pressure a person or an animal, control members or cut them off from their family. The founders do not accept cult-like practices of any kind.
 - **Do your part if you can.** Those who can work but choose not to keep all the free basics and get half the quanta. (switch)
 - **A friendly check-in.** When someone stops working, the city asks how they are and offers counselling. Nobody is forced. Anyone who needs help counts as unable to work for now and gets the full quanta while they recover. (switch)
 - **Alcohol from 18, in limited amounts.** Up to three drinks an evening in the clubs. None is served in the youth centre.
