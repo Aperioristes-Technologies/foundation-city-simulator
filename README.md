@@ -1,0 +1,40 @@
+# Foundation, a city simulator
+
+A browser simulator of a moneyless city for 20,000 people, and of how the idea could spread to other countries. It combines Peter Joseph's Integral, the city design of Jacque Fresco and a two-tier rule by the brothers Aleksejs and Romuald Gruntmanis. The code was written with Claude, an AI by Anthropic.
+
+It is a rough model built on guesses. It shows how the parts affect each other. It does not predict the future.
+
+## Run it
+
+Open `index.html` in a browser. Nothing has to be installed. The font comes from Google Fonts, and without internet a normal font is used.
+
+## What is where
+
+- `index.html`: the whole simulator in one file.
+- `model.js`: the city model alone, taken from the page. It runs in Node, so you can do many runs without the page.
+- `world.js`: the world model, which shows how cities and towns spread. The country shapes are filled in only in `index.html`.
+- `worldui.js`: the world map on screen.
+- `RULEBOOK.md`: all rules of the city.
+- `ASSUMPTIONS.md`: the guesses behind the results.
+- `KNOWLEDGE.md`: how the model works, what the tests showed and what is only a guess. Give it to an AI such as Claude to go on from here.
+
+## Change it
+
+- **Assumptions** on the page has a slider for each main guess.
+- **Rule book** has a tick box for each rule that the model can work out.
+- **Share or save** makes a link or a short code with all settings and the random seed, and saves the results as CSV.
+- In `model.js`, `base0` holds every start value, `step(S)` runs one week and `network(S)` runs once a quarter.
+
+## Known limits
+
+- How people copy each other, how towns vote and how often dangers strike are guesses.
+- Integral is included as we read its white paper v0.1. Corrections are welcome.
+- Prices are rough estimates for Germany and Latvia in 2026, with 15% for the unexpected.
+
+## Licence
+
+GNU Affero General Public License, version 3 (AGPL-3.0). See `LICENSE`.
+
+In short: everyone may use, copy and change it, also for a public website. Whoever passes on a changed version, or runs one for others over a network, has to make its code available under the same licence. There is no warranty.
+
+Copyright (C) 2026 Aleksejs Gruntmanis and Romuald Gruntmanis

@@ -1,0 +1,56 @@
+# Knowledge file: Foundation city simulator
+
+Give this file to an AI such as Claude, together with `index.html` or `model.js`, and it can go on from here.
+
+## The idea
+
+- One city for 20,000 people, called Foundation, then many. It combines Peter Joseph's Integral (credits, decision system, federation), Jacque Fresco's round city and automation, and a two-tier rule by the brothers Aleksejs and Romuald Gruntmanis.
+- Two-tier rule: everyone lives at the same level. A breakthrough or a life's work lifts a person one step, until the whole city reaches that step. Nobody may take more than the written limit.
+- Living standards stop at level 2 until all of humanity is there. Then everyone votes on level 3 or a shared goal such as exploring space.
+- Credits are called quanta. Everyone gets the same number, whatever the job. One quantum stands for one hour of somebody's work in what you buy, and has 100 bits. Basics are free. Quanta fade by 30% a year and cannot be traded.
+- Machines do the routine. Important questions go to people.
+
+## How the model works
+
+- `model.js` follows every person in weekly steps: age, family, job, skill, mood, health, home, quanta. Above 20,000 people the city is scaled up from the same people.
+- `make(rules, seed, people)` builds a city, `step(S)` runs one week, `auto(S, 20)` settles open cases, `network(S)` runs once a quarter and holds building, new cities, towns and money.
+- `base0` holds all start values. `PRE` holds ready-made versions, for example Integral.
+- Setup before a long run: 24 weeks of `step`, then `assign`, `newFund`, `newX`, `opening`, `housing(S,1)`, `sizeUp`. The page does this in `start()`.
+- Each danger has its own random numbers, so switching one on does not change the rest.
+- `world.js` is a lighter model of all countries. Its growth rates come from city runs.
+
+Main parts: `grab` (a group that takes power), `young` (children who disagree), `panel` (50 people by lot), `youth` (young council members), `ruleVote` (votes on rules), `hostile` (the government turns), `getAhead` (people who take more), `threats` (disasters, AI failures), `leave`, `spend`, `housing`, `decide`.
+
+## Integral as it is in the model
+
+- Credits for work, a little more for scarce skills, no step up.
+- Private deals are noticed and talked about. A talk is enough four times out of ten. Nothing is taken back. This is our reading of module 7 of the white paper v0.1 and may be wrong.
+
+## What the tests showed
+
+All results depend on the guesses in `ASSUMPTIONS.md`.
+
+- If nobody tries to get ahead, the two-tier rule and Integral are almost the same: 98% of humanity in year 173 and 177 (first city in the USA, open world, middle of 40 futures).
+- If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. If towns stay away from an unfair city, 98% comes in year 175 to 176 against 225 to 306.
+- More first cities help most. Three instead of one: year 148 instead of 173.
+- A group that takes power runs the city 49 of 100 years with elections only, 45 with recall only, 12 with citizen panels only, 1 with both. If it is noticed half as often, both together give 8 years.
+- Children: 34 of 100 disagree at 18 without protection, 11 with a choice at 18, youth council and panel. The choice at 18 helps most.
+- Votes on rules: with a core limit of 20% of the votes and 30% turnout, the written limit fell in year 34 of one test run, and the share who take more rose to more than half of adults.
+- Building costs about EUR 7.2 billion for 20,000 people in Germany and 5.2 in Latvia, with 15% for the unexpected. The range is wide.
+- Cities can pay for the next ones after about 6 years of waiting at the start.
+
+## Guesses that matter most
+
+How people copy each other, how often towns vote yes, how fast a group gathers power, how often it is noticed, how many young people disagree, how fast AI and robots improve.
+
+## Not done yet
+
+- Real income tax and social insurance. The model pays the host country EUR 1,000 a person each year.
+- Checks by a lawyer, a tax adviser, a city planner and an economist.
+- Results in older tables on the page come from earlier versions. The text beside each table says so.
+
+## Tips for the next AI
+
+- Test every change with several seeds. One run says little.
+- Change one thing at a time and keep the seed.
+- Say clearly which numbers are guesses.
