@@ -43,6 +43,12 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 - Building costs about EUR 7.2 billion for 20,000 people in Germany and 5.2 in Latvia, with 15% for the unexpected. The range is wide.
 - Cities can pay for the next ones after about 6 years of waiting at the start.
 
+## Large test run, 23.12.2026
+
+- 999 random mixes of settings on the world map (up to 10 futures each) and 741 city runs. One crash was found and fixed: a city with nobody aged 16 to 25 for the youth council. After that there were no crashes and no impossible numbers.
+- One setting changed at a time (140 cases, 30 years, 1,000 people): 130 cities stay fine. Six cities do badly on a single change: at most 15 hours of work a week, no robots at all, a first city paid fully with a loan, no trade with outside, retirement at 50 for everyone at once instead of step by step, and Integral with people who always want more.
+- On the world map the strongest settings are: whether newcomers may join, help between towns, how many people ask to join, and open borders.
+
 ## Guesses that matter most
 
 How people copy each other, how often towns vote yes, how fast a group gathers power, how often it is noticed, how many young people disagree, how fast AI and robots improve.

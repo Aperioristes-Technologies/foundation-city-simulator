@@ -534,8 +534,8 @@ const newPn=S=>({r:rng(S.seed^0x7a3c91e5),m:[],nx:0,dr:0,chk:0,no:0});
 function panel(S){const P=S.pn||(S.pn=newPn(S)),r=P.r;if(!S.rules.pPan){P.m=[];P.nx=0;return}if(S.w<P.nx&&P.m.length)return;P.nx=S.w+17;P.dr++;P.m=[];
  for(let z=0;z<4;z++){const a=S.people.filter(p=>p.age>=18&&p.age<85&&!p.seat&&!p.gone&&zoneOf(dist(p))===z);for(let i=0;i<(z<2?13:12)&&a.length;i++)P.m.push(a.splice(Math.floor(r()*a.length),1)[0].id)}}
 /* as many young people as council members: aged 16 to 25, six from every zone, one for each field, elected by the young for two years. They vote together with the council */
-function youth(S){const C=S.cds,Y=S.yc||(S.yc={r:rng(S.seed^0x13c6b7e9),m:[],t:-1}),r=Y.r;if(!S.rules.pYou){if(Y.m.length){for(const c of Y.m){const p=S.map.get(c.id);if(p&&p.seat>24)p.seat=0}Y.m=[];Y.t=-1}return}
- const all=Y.t!==C.next;if(!all&&S.w%4)return;if(all){for(const c of Y.m){const p=S.map.get(c.id);if(p&&p.seat>24)p.seat=0}Y.t=C.next}
+function youth(S){const C=S.cds,Y=S.yc||(S.yc={r:rng(S.seed^0x13c6b7e9),m:[],t:-1}),r=Y.r;if(!S.rules.pYou){if(Y.m.length){for(const c of Y.m){const p=c&&S.map.get(c.id);if(p&&p.seat>24)p.seat=0}Y.m=[];Y.t=-1}return}
+ const all=Y.t!==C.next;if(!all&&S.w%4)return;if(all){for(const c of Y.m){const p=c&&S.map.get(c.id);if(p&&p.seat>24)p.seat=0}Y.t=C.next}
  SEATS.forEach(([n,,z,zn],i)=>{if(!all&&Y.m[i]&&S.map.has(Y.m[i].id))return;const ok=p=>p.age>=16&&p.age<26&&!p.seat&&!p.gone;let a=S.people.filter(p=>ok(p)&&zoneOf(dist(p))===z);if(!a.length)a=S.people.filter(ok);if(!a.length){Y.m[i]=null;return}
   let best=null,v=-1;for(let k=0;k<8;k++){const p=a[Math.floor(r()*a.length)],s=(.4+p.soc)*(.3+p.hon)*(.6+.8*r());if(s>v){v=s;best=p}}best.seat=25+i;Y.m[i]={id:best.id,name:full(best),seat:n,z:zn,w:S.w}})}
 const youthW=S=>{let y=0,n=0;for(const p of S.people)if(p.age>=16){n++;if(p.age<26)y++}const q=n?y/n:0,m=S.yc?S.yc.m.filter(Boolean).length:0;S.yShare=q;return m?S.cds.council.length*q/Math.max(.05,1-q)/m:0};
