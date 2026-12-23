@@ -18,6 +18,9 @@ Give this file to an AI such as Claude, together with `index.html` or `model.js`
 - Setup before a long run: 24 weeks of `step`, then `assign`, `newFund`, `newX`, `opening`, `housing(S,1)`, `sizeUp`. The page does this in `start()`.
 - Each danger has its own random numbers, so switching one on does not change the rest.
 - `world.js` is a lighter model of all countries. Its growth rates come from city runs.
+- Metal in the world model: `MD` holds mines and works by country for 2025 (US Geological Survey, World Steel Association). `CARS` and `STOCK` are cars and metal in use for each person. `mc` is the share of metal the network covers itself, and it changes the growth by plus or minus 8% (guess). 6 tonnes for each person in a new city and 2 in a converted town are guesses too.
+- `roads` plans lines between station regions: corridors first (a web without crossings), then a line when 30 years of saved time and freight pay for it, then loops where the way round is 1.5 times as long. It is drawn after the run and does not change the growth.
+- Around the first city, `site` keeps places for the next cities free in rings, a link starts from the nearest city that has one, and `ringOf` closes loops.
 
 Main parts: `grab` (a group that takes power), `young` (children who disagree), `panel` (50 people by lot), `youth` (young council members), `ruleVote` (votes on rules), `hostile` (the government turns), `getAhead` (people who take more), `threats` (disasters, AI failures), `leave`, `spend`, `housing`, `decide`.
 
@@ -30,9 +33,10 @@ Main parts: `grab` (a group that takes power), `young` (children who disagree), 
 
 All results depend on the guesses in `ASSUMPTIONS.md`.
 
-- If nobody tries to get ahead, the two-tier rule and Integral are almost the same: 98% of humanity in year 173 and 177 (first city in the USA, open world, middle of 40 futures).
-- If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. If towns stay away from an unfair city, 98% comes in year 175 to 176 against 225 to 306.
-- More first cities help most. Three instead of one: year 148 instead of 173.
+- If nobody tries to get ahead, the two-tier rule and Integral give the same result: all of humanity in year 168 (first city in Germany, open world, middle of 100 futures, 23.12.2026).
+- If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. All of humanity then comes in year 170 against 186, and if many towns stay away from an unfair city, in year 170 against 208. An older note said 178 against 307. That could not be repeated with the present version.
+- More first cities help most. In a world as it is today: year 203 with one, year 164 with ten. With only new cities and no towns that switch: year 270 with one, year 216 with ten.
+- Recycled old cars and modernised old works change the middle year by about one year each. They cut what has to be bought outside much more than the time.
 - A group that takes power runs the city 49 of 100 years with elections only, 45 with recall only, 12 with citizen panels only, 1 with both. If it is noticed half as often, both together give 8 years.
 - Children: 34 of 100 disagree at 18 without protection, 11 with a choice at 18, youth council and panel. The choice at 18 helps most.
 - Votes on rules: with a core limit of 20% of the votes and 30% turnout, the written limit fell in year 34 of one test run, and the share who take more rose to more than half of adults.
