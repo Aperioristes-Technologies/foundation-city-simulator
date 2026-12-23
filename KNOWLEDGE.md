@@ -40,7 +40,7 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 - A group that takes power runs the city 49 of 100 years with elections only, 45 with recall only, 12 with citizen panels only, 1 with both. If it is noticed half as often, both together give 8 years.
 - Children: 34 of 100 disagree at 18 without protection, 11 with a choice at 18, youth council and panel. The choice at 18 helps most.
 - Votes on rules: with a core limit of 20% of the votes and 30% turnout, the written limit fell in year 34 of one test run, and the share who take more rose to more than half of adults.
-- Building costs about EUR 7.8 billion for 20,000 people in Germany, with private gardens, storerooms, water channels and the reloading yard, and 15% for the unexpected. An earlier version without them gave 7.2 in Germany and 5.2 in Latvia. The range is wide.
+- Building costs about EUR 7.8 billion for 20,000 people in Germany, with private gardens, storerooms, water channels and the reloading yard, and 15% for the unexpected. A backup of about EUR 0.7 billion comes on top, so about EUR 8.5 billion to start safely: in simulated starts the city used 106 to 312 million under normal conditions (10 runs) and 457 to 817 million under hard ones (5 runs, first 12 years), and usually paid its own bills after six to nine years. The simulator itself starts with 500 million, see "Safety fund". An earlier version without them gave 7.2 in Germany and 5.2 in Latvia. The range is wide.
 - Cities can pay for the next ones after about 6 years of waiting at the start.
 
 - Storerooms, channels and preparation on or off, 80 runs of 50 years: no measurable difference in normal years, because the food stores stay near 11 of 12 weeks. By the rules of the model, a storm, wildfire, failed harvest, blackout and flood in one year would cost 6.8 weeks of food with storerooms and 8.8 without, and 1.8 or 2.6 in a prepared city.
@@ -77,7 +77,7 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - Two goals: first everyone in the city at level 2, then all of humanity living equally. The second goal follows the number of people on Earth.
 - Shortages should fade as cities join: shared sources, recycling and planning together. See `coord` and `recyR`. Both are guesses.
 - The side view shows how full every storeroom is, in percent. The model keeps food as one number; the fill level of each room through the year is an estimate around it (`LVL`, `SEA`). The main AI sits straight under the central dome, below the storerooms, with a shaft of its own.
-- The pictures of the big city show it built upwards, with terraces of 15 to 20 floors. In the simulator flats have five floors at every size, so there a city of 100,000 grows outwards.
+- The pictures of the big city show it built upwards, with terraces of 15 to 20 floors. The simulator is more careful: flats have five floors up to 20,000 people and one more for each further 20,000 (nine at 100,000), schools two to four, and houses one to three, depending on the family. Rule `tall`, functions `flF`, `scF`, `hoF`, `ddN`. The extra cost, 2% of a flat for each floor above five, is a guess.
 - 20 pictures of the city (version 2) were made with an image AI on 23. and 24.12.2026, in the style the founders like best: warm evening light, sand coloured printed houses, big gardens. They are impressions, not plans, and they open with the button "How it could look" on the page, not in this package. Lamps shine only downwards. Lighting is not in the model yet.
 
 ## Guesses that matter most
