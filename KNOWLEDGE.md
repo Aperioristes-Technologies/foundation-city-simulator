@@ -76,7 +76,9 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - Fruit trees in gardens, along paths and in orchards are counted as food: about 33,000 trees, 1,300 tonnes a year when grown, about 90% of the fruit 20,000 people need.
 - Two goals: first everyone in the city at level 2, then all of humanity living equally. The second goal follows the number of people on Earth.
 - Shortages should fade as cities join: shared sources, recycling and planning together. See `coord` and `recyR`. Both are guesses.
-- 17 pictures of the city (version 2) were made with an image AI on 23.12.2026, in the style the founders like best: warm evening light, sand coloured printed houses, big gardens. They are impressions, not plans, and they open with the button "How it could look" on the page, not in this package. Lamps shine only downwards. Lighting is not in the model yet.
+- The side view shows how full every storeroom is, in percent. The model keeps food as one number; the fill level of each room through the year is an estimate around it (`LVL`, `SEA`). The main AI sits straight under the central dome, below the storerooms, with a shaft of its own.
+- The pictures of the big city show it built upwards, with terraces of 15 to 20 floors. In the simulator flats have five floors at every size, so there a city of 100,000 grows outwards.
+- 20 pictures of the city (version 2) were made with an image AI on 23. and 24.12.2026, in the style the founders like best: warm evening light, sand coloured printed houses, big gardens. They are impressions, not plans, and they open with the button "How it could look" on the page, not in this package. Lamps shine only downwards. Lighting is not in the model yet.
 
 ## Guesses that matter most
 
