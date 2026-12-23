@@ -23,7 +23,7 @@ const CATCH=11,EVER=12;
 const base0={bonus:.3,years:11,auto:.95,credits:true,local:true,bias:false,skill:0,kids:1.34,wish:true,aisp:1,last:2.5,trade:true,chips:true,join:true,ban:true,last2:true,alarm:true,pass:.5,guide:true,inv:1,world:1,store:26,build:.2,spread:3,loan:0,guard:true,diet:true,vert:.5,place:'eu',tun:true,cap:40,ai0:0,craft:true,wave:true,safe:500,host:1000,mk:4,imp:1,hard:4,save:true,fade:true,tune:true,rooms:150,garden:.6,prior:2,age:50,phase:true,lim:25,keep:.35,fleet:5000,geo:.2,topL:2,big:50,fx:false,wild:true,lend:true,grow:true,games:true,info:false,size:20,ahead:0,help:true,half:true,noW:true,lvF:true,visit:true,a_unf:0.15,a_join:10000,a_ask:9,a_idle:1.5,a_help:2,a_half:1.25,a_talk:0.4,a_copy:1,a_kid:0.35,a_pow:1,a_eye:1,a_host:0.03,a_aix:6,a_exp:12,a_y0:0.4,a_y1:0.9,vTurn:.5,vDay:.5,vBig:.6,vCore:.75,core:true,pg:false,gn:false,hg:false,af:false,bd:false,pEx:true,nxt:3,pPan:true,pRec:true,pAI:true,pY18:true,pYou:true,kA:2400,kH:3200,kK:1800,kE:2100,sqm:40,fair:.35,line:true,open:false,risk:true,hol:true,back:true,air:true,leave:true};
 const PRE={
  all:{n:'Your rule, all combined',t:'Integral credits, Fresco\'s city and robots, things built to last, and your rule: a breakthrough or a life\'s work lifts one person a step, until the whole city reaches that step.',r:{...base0}},
- integral:{n:'Integral',t:'Quanta for work, a little more for scarce skills, no breakthrough bonus. Things are built to last.',r:{...base0,bonus:0,skill:.15,line:false}},
+ integral:{n:'Integral',t:'Quanta for work, 15% more for skilled and hard jobs, no breakthrough bonus. Things are built to last.',r:{...base0,bonus:0,skill:.15,line:false}},
  venus:{n:'Venus Project',t:'No quanta at all. Robots do whatever they can, things are built to last and everything is simply available.',r:{...base0,bonus:0,credits:false}},
  buy:{n:'No chip plant',t:'Your rule, but the city keeps buying all its advanced chips from outside.',r:{...base0,chips:false}},
  waste:{n:'Throwaway goods',t:'Your rule, but with products and buildings that wear out as fast as cheap ones. Shows what building to last is worth.',r:{...base0,last:1}}};
@@ -182,7 +182,7 @@ const newX=()=>({A:40,cap:EXT.map(()=>0),D:EXT.map(()=>0),sv:EXT.map(()=>.6),tr:
 function spend(S){const X=S.x,R=S.rules,r=S.r2,n=EXT.length,pr=EXT.map((_,c)=>price(S,c)),D=Array(n).fill(0),U=Array(n).fill(0),fd=Math.pow(R.fade?.7:1,1/13);let N=0,good=0,wt=0,ws=0;
  for(let c=0;c<n;c++)X.tr[c]=cl(X.tr[c]+(1-X.tr[c])*.1+(r()-.5)*.16,.6,1.6);
  const wsum=EXT.slice(BIG).reduce((a,e)=>a+e[6],0);
- for(const p of S.people){if(p.age<14)continue;N++;const inc=X.A/13*(p.age<18?.5:able(p)&&p.lazy&&R.half&&!(R.help&&p.mind<.5)?.5:1)*(1+R.bonus*bonusN(p,S));X.iss+=inc;
+ for(const p of S.people){if(p.age<14)continue;N++;const inc=X.A/13*(p.age<18?.5:able(p)&&p.lazy&&R.half&&!(R.help&&p.mind<.5)?.5:1)*(1+R.bonus*bonusN(p,S))*(R.skill&&able(p)&&p.occ>=0&&(OCC[p.occ].t>=4||HARD.has(p.occ))?1+R.skill:1);X.iss+=inc;
   const g=p.bg??-1,keep=g>=0&&R.save?Math.min(p.cred,pr[g]):0,l=(p.cred-keep)*(1-fd);X.lost+=l;p.cred+=inc-l;
   let C=0;for(let c=0;c<BIG;c++)C+=EXT[c][6]*taste1(p,c)*X.tr[c]/13*pr[c];
   if(!R.credits){for(let c=0;c<n;c++){const d=EXT[c][6]*taste1(p,c)*X.tr[c]/13*1.2;D[c]+=d;U[c]+=d*X.sv[c]}p.ex=.85;good++;continue}

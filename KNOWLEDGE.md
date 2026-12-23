@@ -23,7 +23,7 @@ Main parts: `grab` (a group that takes power), `young` (children who disagree), 
 
 ## Integral as it is in the model
 
-- Credits for work, a little more for scarce skills, no step up.
+- Credits for work, 15% more for skilled and hard jobs, no step up.
 - Private deals are noticed and talked about. A talk is enough four times out of ten. Nothing is taken back. This is our reading of module 7 of the white paper v0.1 and may be wrong.
 
 ## What the tests showed
