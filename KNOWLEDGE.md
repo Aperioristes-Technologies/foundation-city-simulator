@@ -7,7 +7,7 @@ Give this file to an AI such as Claude, together with `index.html` or `model.js`
 - One city for 20,000 people, called Foundation, then many. It combines Peter Joseph's Integral (credits, decision system, federation), Jacque Fresco's round city and automation, and a two-tier rule by the brothers Aleksejs and Romuald Gruntmanis.
 - Two-tier rule: everyone lives at the same level. A breakthrough or a life's work lifts a person one step, until the whole city reaches that step. Nobody may take more than the written limit.
 - Living standards stop at level 2 until all of humanity is there. Then everyone votes on level 3 or a shared goal such as exploring space.
-- Credits are called quanta. Everyone gets the same number, whatever the job. One quantum stands for one hour of somebody's work in what you buy, and has 100 bits. Basics are free. Quanta fade by 30% a year and cannot be traded.
+- Credits are called quanta. Every hour of work earns the same, whatever the job. A normal week brings everyone the same number, and people who choose extra hours (up to five a week, at most a fifth on top) earn more. After about ten years of extra hours they can be put forward for level 2. One quantum stands for one hour of somebody's work in what you buy, and has 100 bits. Basics are free. Quanta fade by 30% a year and cannot be traded.
 - Machines do the routine. Important questions go to people.
 
 ## How the model works

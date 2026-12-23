@@ -20,7 +20,7 @@ const EXP=[['Tools and machines built to last',.36],['Engineering and software w
 const selfMake=(S,k)=>{const [,,a,b,c]=IMP[k],own=a+(b-a)*Math.pow(S.ai,1.15);if(k!=='chips')return own+(c-b)*S.fab*Math.pow(S.ai,1.15);return Math.max(own,S.fab<.15?a+(.4-a)*S.fab/.15:.4+(c-.4)*Math.pow((S.fab-.15)/.85,1.4))};
 const JW=[['food',.14],['water',.03],['energy',.07],['goods',.1],['homes',.13],['fix',.17],['teach',.05],['care',.187],['trade',.08],['chips',.01],['rescue',.02],['arts',.013]],pick=r=>{let x=r();for(const [s,w] of JW)if((x-=w)<0)return s;return'care'};
 const CATCH=11,EVER=12;
-const base0={bonus:.3,years:11,auto:.95,credits:true,local:true,bias:false,skill:0,kids:1.34,wish:true,aisp:1,last:2.5,trade:true,chips:true,join:true,ban:true,last2:true,alarm:true,pass:.5,guide:true,inv:1,world:1,store:26,build:.2,spread:3,loan:0,guard:true,diet:true,vert:.5,place:'eu',tun:true,cap:40,ai0:0,craft:true,wave:true,safe:500,host:1000,mk:4,imp:1,hard:4,save:true,fade:true,tune:true,rooms:150,garden:.6,prior:2,age:50,phase:true,lim:25,keep:.35,fleet:5000,geo:.2,topL:2,big:50,fx:false,wild:true,lend:true,grow:true,games:true,info:false,size:20,ahead:0,help:true,half:true,noW:true,lvF:true,visit:true,a_unf:0.15,a_join:10000,a_ask:9,a_idle:1.5,a_help:2,a_half:1.25,a_talk:0.4,a_copy:1,a_kid:0.35,a_pow:1,a_eye:1,a_host:0.03,a_aix:6,a_exp:12,a_y0:0.4,a_y1:0.9,vTurn:.5,vDay:.5,vBig:.6,vCore:.75,core:true,pg:false,gn:false,hg:false,af:false,bd:false,pEx:true,nxt:3,pPan:true,pRec:true,pAI:true,pY18:true,pYou:true,kA:2400,kH:3200,kK:1800,kE:2100,sqm:40,fair:.35,line:true,open:false,risk:true,hol:true,back:true,air:true,leave:true};
+const base0={bonus:.3,years:11,auto:.95,credits:true,local:true,bias:false,skill:0,kids:1.34,wish:true,aisp:1,last:2.5,trade:true,chips:true,join:true,ban:true,last2:true,alarm:true,pass:.5,guide:true,inv:1,world:1,store:26,build:.2,spread:3,loan:0,guard:true,diet:true,vert:.5,place:'eu',tun:true,cap:40,ai0:0,craft:true,wave:true,safe:500,host:1000,mk:4,imp:1,hard:4,save:true,fade:true,tune:true,rooms:150,garden:.6,prior:2,age:50,phase:true,lim:25,keep:.35,fleet:5000,geo:.2,topL:2,big:50,fx:false,wild:true,lend:true,grow:true,games:true,info:false,size:20,ahead:0,help:true,half:true,noW:true,lvF:true,visit:true,a_unf:0.15,a_join:10000,a_ask:9,a_idle:1.5,a_help:2,a_half:1.25,xh:true,a_xh:.2,a_talk:0.4,a_copy:1,a_kid:0.35,a_pow:1,a_eye:1,a_host:0.03,a_aix:6,a_exp:12,a_y0:0.4,a_y1:0.9,vTurn:.5,vDay:.5,vBig:.6,vCore:.75,core:true,pg:false,gn:false,hg:false,af:false,bd:false,pEx:true,nxt:3,pPan:true,pRec:true,pAI:true,pY18:true,pYou:true,kA:2400,kH:3200,kK:1800,kE:2100,sqm:40,fair:.35,line:true,open:false,risk:true,hol:true,back:true,air:true,leave:true};
 const PRE={
  all:{n:'Your rule, all combined',t:'Integral credits, Fresco\'s city and robots, things built to last, and your rule: a breakthrough or a life\'s work lifts one person a step, until the whole city reaches that step.',r:{...base0}},
  integral:{n:'Integral',t:'Quanta for work, 15% more for skilled and hard jobs, no breakthrough bonus. Things are built to last.',r:{...base0,bonus:0,skill:.15,line:false}},
@@ -108,9 +108,11 @@ const HY=S=>S.hours*(S.rules.hol&&!S.free?.875:1);
 /* ---------- hard physical work: each year of it brings retirement closer. Years count less as robots take the heavy part ---------- */
 const HARD=new Set(['Nurses','Carers for elders','Hospital and care helpers','Greenhouse growers','Farmers','Water technicians','Solar and wind technicians','Machine operators','Recycling workers','Store and delivery staff','Builders','House printing crews','Carpenters','Painters and finishers','Repair workers','Cleaners','Gardeners','Firefighters','Paramedics'].map(n=>OCC.findIndex(o=>o.n===n)));
 const hardW=(S,i)=>HARD.has(i)?(1-S.rules.auto*OCC[i].r*S.ai)*(1-(S.hum||0)):0;
+/* voluntary extra hours: same quanta for each hour, up to five a week and never more than a fifth of a normal week. Who wants to is drawn once for each person. Tired people pause */
+const xhMax=S=>Math.min(5,HY(S)*7),xhOf=(S,p)=>{if(!S.rules.xh||S.free||p.lazy||p.burn>.3||!able(p))return 0;const u=(Math.imul(p.id*17+91,2654435761)>>>0)/4294967296,a=S.rules.a_xh;return u<a?xhMax(S)*(.2+.8*u/a):0};
 function toil(S,p){const h=hardW(S,p.occ);if(!h)return 0;p.hy=(p.hy||0)+h/52;const m=S.hm||0;if(m!==1)p.hb=(p.hb||0)+h*S.rules.hard/520*(m===2?.5:1);return h*(m===1?.25:m===2?.12:0)}
 /* years in a hard job count towards the step up too, and sooner than in other work: about 10 years, not 15. Residents decide */
-function hardLife(S){const r=S.r2;for(const p of S.people){if(!(p.hy>10)||p.gift||!able(p)||r()>.01)continue;if(r()<.65){p.gift=2;S.gifts++;S.hgift=(S.hgift||0)+1;p.wins++;p.worth=.5+r()*.5;p.top=topOf(S);p.bon=[S.w+520];const n=OCC[p.occ].n.toLowerCase();S.giftLog.unshift({w:S.w,t:full(p)+', '+Math.floor(p.age),j:n,y:Math.round(p.hy)});if(S.giftLog.length>8)S.giftLog.pop();if(r()<.15)S.news.push({cds:full(p)+(atTop(S)?' is thanked by the city, for ':' moves one step up, for ')+Math.round(p.hy)+' years of hard work'})}else p.hy-=2}}
+function hardLife(S){const r=S.r2;for(const p of S.people){const X=!(p.hy>10)&&p.xy>10;if(!(p.hy>10)&&!X||p.gift||!able(p)||r()>.01)continue;if(r()<.65){p.gift=2;S.gifts++;S.hgift=(S.hgift||0)+1;p.wins++;p.worth=.5+r()*.5;p.top=topOf(S);p.bon=[S.w+520];const n=OCC[p.occ].n.toLowerCase();S.giftLog.unshift({w:S.w,t:full(p)+', '+Math.floor(p.age),j:n,y:Math.round(X?p.xy:p.hy),x:X?1:0});if(S.giftLog.length>8)S.giftLog.pop();if(r()<.15)S.news.push({cds:full(p)+(atTop(S)?' is thanked by the city, for ':' moves one step up, for ')+Math.round(X?p.xy:p.hy)+(X?' years of extra hours':' years of hard work')})}else if(X)p.xy-=2;else p.hy-=2}}
 /* hard years worked before joining count as well, for retirement and for the step up */
 function before(S,p){if(!S.rules.prior||!HARD.has(p.occ)||p.age<22||p.age>=67)return;const y=(p.age-20)*(.4+.6*S.r2());p.hy=(p.hy||0)+y;p.pre=y;if(S.rules.prior===2&&!S.selfY||S.rules.prior===2&&S.w<S.selfY+260)p.owed=y;else p.hb=(p.hb||0)+y*S.rules.hard/10}
 /* years from before joining open up over five years, once the city pays its own way */
@@ -182,7 +184,7 @@ const newX=()=>({A:40,cap:EXT.map(()=>0),D:EXT.map(()=>0),sv:EXT.map(()=>.6),tr:
 function spend(S){const X=S.x,R=S.rules,r=S.r2,n=EXT.length,pr=EXT.map((_,c)=>price(S,c)),D=Array(n).fill(0),U=Array(n).fill(0),fd=Math.pow(R.fade?.7:1,1/13);let N=0,good=0,wt=0,ws=0;
  for(let c=0;c<n;c++)X.tr[c]=cl(X.tr[c]+(1-X.tr[c])*.1+(r()-.5)*.16,.6,1.6);
  const wsum=EXT.slice(BIG).reduce((a,e)=>a+e[6],0);
- for(const p of S.people){if(p.age<14)continue;N++;const inc=X.A/13*(p.age<18?.5:able(p)&&p.lazy&&R.half&&!(R.help&&p.mind<.5)?.5:1)*(1+R.bonus*bonusN(p,S))*(R.skill&&able(p)&&p.occ>=0&&(OCC[p.occ].t>=4||HARD.has(p.occ))?1+R.skill:1);X.iss+=inc;
+ for(const p of S.people){if(p.age<14)continue;N++;const inc=X.A/13*(p.age<18?.5:able(p)&&p.lazy&&R.half&&!(R.help&&p.mind<.5)?.5:1)*(1+xhOf(S,p)/Math.max(1,HY(S)*35))*(1+R.bonus*bonusN(p,S))*(R.skill&&able(p)&&p.occ>=0&&(OCC[p.occ].t>=4||HARD.has(p.occ))?1+R.skill:1);X.iss+=inc;
   const g=p.bg??-1,keep=g>=0&&R.save?Math.min(p.cred,pr[g]):0,l=(p.cred-keep)*(1-fd);X.lost+=l;p.cred+=inc-l;
   let C=0;for(let c=0;c<BIG;c++)C+=EXT[c][6]*taste1(p,c)*X.tr[c]/13*pr[c];
   if(!R.credits){for(let c=0;c<n;c++){const d=EXT[c][6]*taste1(p,c)*X.tr[c]/13*1.2;D[c]+=d;U[c]+=d*X.sv[c]}p.ex=.85;good++;continue}
@@ -522,7 +524,7 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
  S.medY=1.2*S.fit1+cl((S.level-1)*.4+Math.log(S.tech.care)*6,0,7)-(S.stock.care<.5?2:0);
  const Z=()=>Object.fromEntries(SEC.map(s=>[s,0]));const TE={};for(const s of SEC)TE[s]=eff1(S,s);let hol=0,lv=0,hoff=Z(),cap=Z(),cnt=Z(),sum=0,n=0;
  if(S.shock>0)S.shock--;else if(r()<.004*(S.wf||1)*(S.lf?S.lf.dry:1)){S.shock=10+Math.floor(r()*14);S.news.push({shock:true})}
- for(const p of P){const old=p.age;p.age+=1/52;
+ let xhn=0;for(const p of P){const old=p.age;p.age+=1/52;
   if(p.sick>0)p.sick--;else if(r()<(.0012+(p.age>60?.002:0))*ill*(1-.12*S.fit1))p.sick=Math.round((3+r()*14)*cs);
   if(p.age<3)tiny++;else if(p.age<18)pup++;
   if(old<18&&p.age>=18){const m=S.map.get(p.mum),d=S.map.get(p.dad);p.sk*=.85+.15*S.school;p.study=r()<.45?1:0;p.lazy=r()<.13+((m&&m.lazy)||(d&&d.lazy)?.12:0)-.05*(S.school-.6);p.job=pick(r);p.since=S.w;p.sk*=1+.18*S.lq;if(!S.free)choose(S,p)}
@@ -531,16 +533,16 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
   if(old<24&&p.age>=24&&!p.par)p.home=Math.floor(r()*216);
   if(p.age>=67){el++;p.own=p.age<76+p.fr+S.medY+S.ai*5;if(p.own)ok1++}else if(p.sick>0)sk++;
   if(!p.rt&&p.age>=RA(p)){p.rt=1;if(!S.free&&p.age<74&&S.w>30&&HARD.has(p.occ)){S.hretN=(S.hretN||0)*.9+1;S.hretA=(S.hretA||0)*.9+p.age}}
-  if(!able(p))continue;const aw=S.free?0:away(S,p);if(aw===1)hol++;else if(aw)lv++;const ho=S.free||p.lazy?0:toil(S,p);hoff[p.job]+=ho;
+  if(!able(p))continue;const aw=S.free?0:away(S,p);if(aw===1)hol++;else if(aw)lv++;const ho=S.free||p.lazy?0:toil(S,p);hoff[p.job]+=ho;const xq=aw?0:xhOf(S,p);if(xq){xhn++;p.xy=(p.xy||0)+xq/xhMax(S)/52;p.burn=cl(p.burn+.003*xq/5)}
   if(p.lazy){if(r()<.0016*(R.help?R.a_help:1)*S.de[dist(p)]/.62)p.lazy=false}else if(r()<R.a_idle/1.5*.00028*(R.credits?1:1.5)*(R.half?1:R.a_half)*(1+p.burn))p.lazy=true;
   const over=cl((HY(S)-.85)*4);p.burn=cl(p.burn+(over*.014+(r()<.002?.7:0))-.012);
   const dr=p.lazy?p.drive*.35:p.drive,t=dr+pull*p.amb*(p.lazy?.3:p.wins&&R.years===EVER?.6:1)-free*(1-p.drive)-p.burn*.35-(1-S.suf)*.12-(p.up?0:.2*EV)-(p.gn?.12:0)-(R.lvF?0:.05);
   p.mot=cl(p.mot+(.85*t+.15*S.de[dist(p)]-S.op[dist(p)]-p.mot)*.06+(r()-.5)*.03);
   if(p.flag&&p.mot>.35)p.mot-=.004;
   sum+=p.mot;n++;{const d=dist(p);ds[d]+=p.mot;dn[d]++}cnt[p.job]++;
-  if(!aw)cap[p.job]+=(1-ho)*(R.pEx&&S.w-p.since>520?.9:1)*(1-.5*(S.bd?S.bd.l:0))*p.mot*(p.proj?.6:1)*TE[p.job]*p.sk*(.8+.2*S.fit[p.job]);
+  if(!aw)cap[p.job]+=(1-ho)*(R.pEx&&S.w-p.since>520?.9:1)*(1-.5*(S.bd?S.bd.l:0))*(1+xq/Math.max(1,HY(S)*35))*p.mot*(p.proj?.6:1)*TE[p.job]*p.sk*(.8+.2*S.fit[p.job]);
   p.low=p.mot<.3&&!p.lazy?p.low+1:0}
- S.holN=hol;S.lvN=lv;S.eff=n?sum/n:0;S.de=ds.map((x,d)=>dn[d]?x/dn[d]:S.eff);S.ind=el?ok1/el:1;S.old=el/P.length;S.pup=pup;S.stu=stu;S.ret=ret;S.tiny=tiny;
+ S.xhn=xhn;S.holN=hol;S.lvN=lv;S.eff=n?sum/n:0;S.de=ds.map((x,d)=>dn[d]?x/dn[d]:S.eff);S.ind=el?ok1/el:1;S.old=el/P.length;S.pup=pup;S.stu=stu;S.ret=ret;S.tiny=tiny;
  S.cw=.02+(.12*ok1+.42*(el-ok1)+.35*sk+.1*tiny)/P.length;S.tw=.002+(.06*pup+.04*stu+.06*ret)/P.length;
  /* trade: buy only what the city cannot make, sell only after home needs are met */
  let bill=0,tot=0;const RN=S.free?new Set():resNet(S);for(const k in IMP){const q=IMP[k][1]*R.imp*(k==='parts'?(.6+.6*S.ai*R.auto)*2.5/(R.last+.5):k==='metal'?2/(R.last*.4+1):1)*(R.lend&&(k==='chips'||k==='metal')?.88:1)*(1+.03*(S.level-1))*(1-.35*(S.fus||0));tot+=q;S['i_'+k]=q*(1-selfMake(S,k))*S.N/52;if(RN.has(IMPR1[k]))S['i_'+k]*=.6;bill+=S['i_'+k]}

@@ -10,6 +10,7 @@ These numbers are guesses. Each has a slider under "Assumptions" on the page.
 | `a_idle` | Adults who stop working. Each year, of every 100 adults who work | 1.5 | 0 to 8 |
 | `a_help` | Counselling brings people back faster by. 1 means it changes nothing | 2 | 1 to 5 |
 | `a_half` | More people stop when everyone gets full quanta. 1 means it changes nothing | 1.25 | 1 to 3 |
+| `a_xh` | Adults who want to work extra hours. Out of all who work | 0.2 | 0 to 1 |
 | `a_talk` | A talk is enough to stop someone who takes more. Only with Integral, which does not take anything back | 0.4 | 0 to 1 |
 | `a_copy` | How easily people copy those who take more. 1 is the start guess | 1 | 0 to 3 |
 | `a_kid` | Young people who disagree with the rules at 18. Before any protection | 0.35 | 0 to 1 |

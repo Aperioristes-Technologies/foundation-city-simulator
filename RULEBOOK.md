@@ -35,7 +35,8 @@ People who are born here did not choose these rules. So the city asks them.
 ## What the city gives everyone
 
 - **The basics, free.** Food, a home, health care, school, transport and everyday clothes.
-- **Equal pay.** All work earns the same quanta, whatever the job. A quantum is a measured share of what the city makes, and stands for one hour of somebody’s work. It has 100 bits for small things. (switch)
+- **Equal pay for every hour.** Every hour of work earns the same quanta, whatever the job. Everyone who works a normal week gets the same, and so do people who cannot work. A quantum is a measured share of what the city makes, and stands for one hour of somebody’s work. It has 100 bits for small things. (switch)
+- **Extra hours, if you want.** Anyone who wants to contribute more can work up to five extra hours a week, and never more than a fifth on top of a normal week. Each extra hour earns the same as any other. After about ten years of it, residents can put that person forward for the second level. Nobody may be pushed into it. (switch)
 - **One step up.** A breakthrough or a life’s work brings a better standard of living, until the whole city reaches that level. (switch)
 - **The same level for all of humanity.** Living standards stop at level 2. Free hands and robots then help build the next cities, until everyone on Earth has reached level 2. (switch)
 - **Then humanity chooses together.** All cities are linked through their hubs as one network. When everyone has reached level 2, everyone votes on the next step: raise all of humanity to level 3, or set a shared goal such as exploring space.
