@@ -66,7 +66,7 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - Old cars and things are recycled, old factories are modernised, roads between the cities are planned as a network with loops. Cities go near resources.
 - The money for the first city is meant as a gift, not as a loan. The tests support this: a first city paid fully with a loan does badly.
 - The page shows the map first, then the options, then everything else.
-- 13 pictures of the city, both shapes, by day and at night, were made with an image AI on 23.12.2026. They are impressions, not plans. The idea for the night: low, warm lamps that shine only downwards and get brighter when someone passes. Lighting is not in the model yet.
+- 13 pictures of the city, both shapes, by day and at night, were made with an image AI on 23.12.2026. They are impressions, not plans, and they stand in the picture library and in the section "How it could look" on the page, not in this package. The idea for the night: low, warm lamps that shine only downwards and get brighter when someone passes. Lighting is not in the model yet.
 
 ## Guesses that matter most
 
