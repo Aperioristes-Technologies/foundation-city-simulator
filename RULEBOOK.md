@@ -41,6 +41,7 @@ People who are born here did not choose these rules. So the city asks them.
 - **The same level for all of humanity.** Living standards stop at level 2. Free hands and robots then help build the next cities, until everyone on Earth has reached level 2. (switch)
 - **Then humanity chooses together.** All cities are linked through their hubs as one network. When everyone has reached level 2, everyone votes on the next step: raise all of humanity to level 3, or set a shared goal such as exploring space.
 - **Homes that grow.** Homes are built from modules. At level 2 each person in a house gets 10 m² more, as an upper floor or a garden room, and each person in a flat gets 6 m² more. (switch)
+- **Stores for everyone.** Under the central dome the city keeps up to twelve weeks of food, medicines, household goods and spare parts. Each kind has its own room with the right temperature and air. Four weeks of the food are the emergency reserve. It is opened only when supplies fail, and then it is shared equally. Everyone can see how much is there. (switch)
 - **Things to share.** Tools, boats and other things that are needed only now and then are kept in shared pools. Anyone can take them for free and bring them back. (switch)
 - **Time off.** Six weeks of holiday a year, eight in hard jobs. Each parent has half a year at home with a new baby. (switch)
 - **Fewer hours with experience.** After ten years in a job people work a fifth fewer hours and spend time teaching others, so knowledge stays in the city. (switch)
@@ -69,15 +70,16 @@ At least 50% of all residents must vote, or nothing changes.
 
 - **Everyday rules**, such as quiet hours or pets: more than 50% of the votes.
 - **Big changes**, such as working hours or how quanta work: at least 60% of the votes.
-- **The core**: at least 75% of the votes, in two votes a year apart. The core is equal pay, the one step up, the same level for all of humanity, banishment for serious crime, the citizen panel and the recall. The council can never change it.
+- **The core**: at least 75% of the votes, in two votes a year apart. The core is equal pay, the one step up, the same level for all of humanity, leaving or treatment for serious crime, the citizen panel and the recall. The council can never change it.
 
 ## When a rule is broken
 
 - **Small things** end with a talk and help.
 - **Arguments between neighbours**, such as noise or a fence, go to a mediator first. The council steps in only if that fails. (switch)
 - **Repeated or tricky cases** go to the council, which looks for a fair fix.
-- **A first lesser crime** is put right or paid back, and the person gets help. This covers robbery, theft, vandalism, cheating the system, threats and fights where nobody is badly hurt, harassment, snooping in data, cruelty to animals, smuggling, and giving alcohol or marijuana to children. A second robbery means banishment. For the others, the council decides after a repeat. (switch)
-- **Serious crime** means banishment. The AI weighs the evidence, and the council decides. It covers killing, rape, serious violence, child abuse, and attacks on the city’s water, power or AI. The country’s police deal with these crimes too. (switch)
+- **A first lesser crime** is put right or paid back, and the person gets help. This covers robbery, theft, vandalism, cheating the system, threats and fights where nobody is badly hurt, harassment, snooping in data, cruelty to animals, smuggling, and giving alcohol or marijuana to children. A second robbery leads to the same choice as a serious crime. For the others, the council decides after a repeat. (switch)
+- **Serious crime** means leaving the city or the rehabilitation centre. The AI weighs the evidence, and the council decides. It covers killing, rape, serious violence, child abuse, and attacks on the city’s water, power or AI. The country’s police deal with these crimes too. (switch)
+- **Leave or get better.** Whoever commits a serious crime may choose: leave for the world outside, or go to the rehabilitation centre at the edge of the city. There people get treatment, learn and work, and can show that they want to belong. They live in small separate groups of at most eight, each with its own carers, so no criminal groups can form and no riot can grow. Whoever was hurt is heard first. Experts and a citizen panel check twice a year. When both agree that someone is no longer a danger, that person comes back with full rights. A few may have to stay for good. Once all of humanity lives this way, nobody is sent away anymore, and only the centre remains. The law of the country comes first, and only its courts can lock anyone up. (switch)
 
 ## Money, taxes and the law of the country
 

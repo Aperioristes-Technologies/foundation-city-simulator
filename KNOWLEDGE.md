@@ -22,7 +22,7 @@ Give this file to an AI such as Claude, together with `index.html` or `model.js`
 - `roads` plans lines between station regions: corridors first (a web without crossings), then a line when 30 years of saved time and freight pay for it, then loops where the way round is 1.5 times as long. It is drawn after the run and does not change the growth.
 - Around the first city, `site` keeps places for the next cities free in rings, a link starts from the nearest city that has one, and `ringOf` closes loops.
 
-Main parts: `grab` (a group that takes power), `young` (children who disagree), `panel` (50 people by lot), `youth` (young council members), `ruleVote` (votes on rules), `hostile` (the government turns), `getAhead` (people who take more), `threats` (disasters, AI failures), `leave`, `spend`, `housing`, `decide`.
+Main parts: `rehab1` (the rehabilitation centre), `grab` (a group that takes power), `young` (children who disagree), `panel` (50 people by lot), `youth` (young council members), `ruleVote` (votes on rules), `hostile` (the government turns), `getAhead` (people who take more), `threats` (disasters, AI failures), `leave`, `spend`, `housing`, `decide`.
 
 ## Integral as it is in the model
 
@@ -40,8 +40,10 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 - A group that takes power runs the city 49 of 100 years with elections only, 45 with recall only, 12 with citizen panels only, 1 with both. If it is noticed half as often, both together give 8 years.
 - Children: 34 of 100 disagree at 18 without protection, 11 with a choice at 18, youth council and panel. The choice at 18 helps most.
 - Votes on rules: with a core limit of 20% of the votes and 30% turnout, the written limit fell in year 34 of one test run, and the share who take more rose to more than half of adults.
-- Building costs about EUR 7.2 billion for 20,000 people in Germany and 5.2 in Latvia, with 15% for the unexpected. The range is wide.
+- Building costs about EUR 7.8 billion for 20,000 people in Germany, with private gardens, storerooms, water channels and the reloading yard, and 15% for the unexpected. An earlier version without them gave 7.2 in Germany and 5.2 in Latvia. The range is wide.
 - Cities can pay for the next ones after about 6 years of waiting at the start.
+
+- Storerooms, channels and preparation on or off, 80 runs of 50 years: no measurable difference in normal years, because the food stores stay near 11 of 12 weeks. By the rules of the model, a storm, wildfire, failed harvest, blackout and flood in one year would cost 6.8 weeks of food with storerooms and 8.8 without, and 1.8 or 2.6 in a prepared city.
 
 ## Large test run, 23.12.2026
 
@@ -59,14 +61,22 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - New cities of people who agree to the terms come first. Existing towns may follow by vote. This can be switched off, because old hierarchies could come along.
 - A city starts with 5,000 to 100,000 people. Food, homes, health care, school and transport are free.
 - Decisions: every vote counts the same. 24 council members, 24 young members, a panel of 50 people by lot, recall at any time. Two independent AIs check each other. Important questions go to people.
-- No weapons. Serious crime means banishment, a first robbery means paying back and getting help. Everyone may leave and come back.
+- No weapons. After a serious crime the person chooses: leave the city, or treatment in a rehabilitation centre and a way back once experts and a citizen panel agree. When all of humanity lives this way, only the centre remains. A first robbery means paying back and getting help. Everyone may leave and come back.
 - Marijuana for adults only from the pharmacy, with a counsellor for regular users.
 - Faith is free. No ritual or group practice may harm, threaten, pressure, control or isolate anyone. No belief is named, because the rule is about what people do.
 - Everything runs on electricity: sun, wind, geothermal heat. Goods move in tunnels.
 - Old cars and things are recycled, old factories are modernised, roads between the cities are planned as a network with loops. Cities go near resources.
 - The money for the first city is meant as a gift, not as a loan. The tests support this: a first city paid fully with a loan does badly.
 - The page shows the map first, then the options, then everything else.
-- 13 pictures of the city, both shapes, by day and at night, were made with an image AI on 23.12.2026. They are impressions, not plans, and they stand in the picture library and in the section "How it could look" on the page, not in this package. The idea for the night: low, warm lamps that shine only downwards and get brighter when someone passes. Lighting is not in the model yet.
+- Storerooms under the central dome: two levels, each kind of goods in a room with its own climate, up to twelve weeks of food, four of them as emergency reserve. All tunnels start there and link to the distribution centres. Batteries, gas and strong chemicals are kept at the outer ring.
+- Outside lorries stop at a reloading yard before the east gate. The city's own carts take the goods through a tunnel to the storerooms. A second yard opens above 40,000 people.
+- Houses stand about 15 metres apart, on plots of about 690 square metres, for privacy. The rule `yard` holds the plot width (1, 1.6 or 2.2).
+- Footpaths and cycle roads lead to every wood and lake, so nobody walks through the fields.
+- Lined water channels follow the borders between the fields, each with its own gate, fed from three sources. Beside four of the eight avenues there are natural fish ponds, beside the other four orchards.
+- Fruit trees in gardens, along paths and in orchards are counted as food: about 33,000 trees, 1,300 tonnes a year when grown, about 90% of the fruit 20,000 people need.
+- Two goals: first everyone in the city at level 2, then all of humanity living equally. The second goal follows the number of people on Earth.
+- Shortages should fade as cities join: shared sources, recycling and planning together. See `coord` and `recyR`. Both are guesses.
+- 17 pictures of the city (version 2) were made with an image AI on 23.12.2026, in the style the founders like best: warm evening light, sand coloured printed houses, big gardens. They are impressions, not plans, and they open with the button "How it could look" on the page, not in this package. Lamps shine only downwards. Lighting is not in the model yet.
 
 ## Guesses that matter most
 
@@ -74,6 +84,7 @@ How people copy each other, how often towns vote yes, how fast a group gathers p
 
 ## Not done yet
 
+- The 1,000 test runs were made before the storerooms, channels, gardens and joint planning came in. Those runs use the world model, whose growth did not change.
 - Real income tax and social insurance. The model pays the host country EUR 1,000 a person each year.
 - Checks by a lawyer, a tax adviser, a city planner and an economist.
 - Results in older tables on the page come from earlier versions. The text beside each table says so.
