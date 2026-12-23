@@ -45,7 +45,8 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 
 ## Large test run, 23.12.2026
 
-- 999 random mixes of settings on the world map (up to 10 futures each) and 741 city runs. One crash was found and fixed: a city with nobody aged 16 to 25 for the youth council. After that there were no crashes and no impossible numbers.
+- 1,000 random mixes of settings on the world map, ten futures each: 862 reached the goal, 138 did not. All of them are in `TESTS.csv`, with a setup code for each. 135 of the 138 failures did not allow newcomers or built no new cities. In the other 3 only 1 or 2 people asked to join a year for every 100. The page shows them under "The 1,000 test runs".
+- About 740 city runs as well. One crash was found and fixed: a city with nobody aged 16 to 25 for the youth council. After that there were no crashes and no impossible numbers.
 - One setting changed at a time (140 cases, 30 years, 1,000 people): 130 cities stay fine. Six cities do badly on a single change: at most 15 hours of work a week, no robots at all, a first city paid fully with a loan, no trade with outside, retirement at 50 for everyone at once instead of step by step, and Integral with people who always want more.
 - On the world map the strongest settings are: whether newcomers may join, help between towns, how many people ask to join, and open borders.
 

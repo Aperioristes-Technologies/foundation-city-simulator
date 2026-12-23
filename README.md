@@ -16,6 +16,7 @@ Open `index.html` in a browser. Nothing has to be installed. The font comes from
 - `worldui.js`: the world map on screen.
 - `RULEBOOK.md`: all rules of the city.
 - `ASSUMPTIONS.md`: the guesses behind the results.
+- `TESTS.csv`: the 1,000 test runs of 23.12.2026, one line for each, with setup code.
 - `KNOWLEDGE.md`: how the model works, what the tests showed and what is only a guess. Give it to an AI such as Claude to go on from here.
 
 ## Change it
