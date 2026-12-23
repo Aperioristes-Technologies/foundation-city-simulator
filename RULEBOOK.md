@@ -28,7 +28,7 @@ People who are born here did not choose these rules. So the city asks them.
 - **Do your part if you can.** Those who can work but choose not to keep all the free basics and get half the quanta. (switch)
 - **A friendly check-in.** When someone stops working, the city asks how they are and offers counselling. Nobody is forced. Anyone who needs help counts as unable to work for now and gets the full quanta while they recover. (switch)
 - **Alcohol from 18, in limited amounts.** Up to three drinks an evening in the clubs. None is served in the youth centre.
-- **Marijuana for adults only, in limited amounts.** A small personal amount, which nobody may sell. No other recreational drugs. The council can change this rule. It applies only where national law allows it.
+- **Marijuana for adults only, and only from the pharmacy.** It costs quanta. The pharmacy gives out a small personal amount and keeps count, so nobody uses too much. The count is a health record, so only the pharmacy and the person’s doctor see it. Anyone who starts to use it regularly gets a counsellor to talk to. Nobody is punished for that. Nobody else may sell it or pass it on. No other recreational drugs. The council can change this rule. It applies only where national law allows it.
 - **Pets are welcome everywhere** except in the pet-free buildings, which are kept for people with allergies.
 - **Quiet from 10 in the evening to 6 in the morning.** Neighbours can agree on a later time, for a birthday party for example. The disco stands far from the homes and can stay open later.
 
