@@ -50,6 +50,24 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 - One setting changed at a time (140 cases, 30 years, 1,000 people): 130 cities stay fine. Six cities do badly on a single change: at most 15 hours of work a week, no robots at all, a first city paid fully with a loan, no trade with outside, retirement at 50 for everyone at once instead of step by step, and Integral with people who always want more.
 - On the world map the strongest settings are: whether newcomers may join, help between towns, how many people ask to join, and open borders.
 
+## Decisions so far
+
+These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on the model should know them before changing something.
+
+- Quality of life: level 1 is comfortable for everyone from the start. Level 2 means more living space and a higher allowance. A person can reach it early through a contribution to society. Nobody goes higher until all of humanity is at level 2. Then everyone chooses together: level 3 or a shared goal such as space.
+- Quanta: every hour of work earns the same. Up to five extra hours a week, paid the same per hour. People who cannot work get the full amount, people who choose not to work get half. Hard jobs are rewarded with time: more holiday and earlier retirement.
+- New cities of people who agree to the terms come first. Existing towns may follow by vote. This can be switched off, because old hierarchies could come along.
+- A city starts with 5,000 to 100,000 people. Food, homes, health care, school and transport are free.
+- Decisions: every vote counts the same. 24 council members, 24 young members, a panel of 50 people by lot, recall at any time. Two independent AIs check each other. Important questions go to people.
+- No weapons. Serious crime means banishment, a first robbery means paying back and getting help. Everyone may leave and come back.
+- Marijuana for adults only from the pharmacy, with a counsellor for regular users.
+- Faith is free. No ritual or group practice may harm, threaten, pressure, control or isolate anyone. No belief is named, because the rule is about what people do.
+- Everything runs on electricity: sun, wind, geothermal heat. Goods move in tunnels.
+- Old cars and things are recycled, old factories are modernised, roads between the cities are planned as a network with loops. Cities go near resources.
+- The money for the first city is meant as a gift, not as a loan. The tests support this: a first city paid fully with a loan does badly.
+- The page shows the map first, then the options, then everything else.
+- 13 pictures of the city, both shapes, by day and at night, were made with an image AI on 23.12.2026. They are impressions, not plans. The idea for the night: low, warm lamps that shine only downwards and get brighter when someone passes. Lighting is not in the model yet.
+
 ## Guesses that matter most
 
 How people copy each other, how often towns vote yes, how fast a group gathers power, how often it is noticed, how many young people disagree, how fast AI and robots improve.
