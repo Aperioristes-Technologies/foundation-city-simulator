@@ -33,24 +33,39 @@ Main parts: `rehab1` (the rehabilitation centre), `grab` (a group that takes pow
 
 All results depend on the guesses in `ASSUMPTIONS.md`.
 
-- If nobody tries to get ahead, the two-tier rule and Integral give the same result: all of humanity in year 168 (first city in Germany, open world, middle of 100 futures, 23.12.2026).
-- If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. All of humanity then comes in year 170 against 186, and if many towns stay away from an unfair city, in year 170 against 208. An older note said 178 against 307. That could not be repeated with the present version.
-- More first cities help most. In a world as it is today: year 203 with one, year 164 with ten. With only new cities and no towns that switch: year 270 with one, year 216 with ten.
+- If nobody tries to get ahead, the two-tier rule and Integral give the same result: all of humanity in year 160 (first city in Germany, open world, middle of 100 futures, 24.12.2026, after the fix of the world map described below).
+- If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. All of humanity then comes in year 162 against 175, and if many towns stay away from an unfair city, in year 164 against 194.
+- More first cities help most. In a world as it is today: year 196 with one, year 159 with ten. With only new cities and no towns that switch: year 256 with one, year 207 with ten. In this world 92 to 94 of 100 futures with one first city get there, with ten all of them.
 - Recycled old cars and modernised old works change the middle year by about one year each. They cut what has to be bought outside much more than the time.
 - A group that takes power runs the city 49 of 100 years with elections only, 45 with recall only, 12 with citizen panels only, 1 with both. If it is noticed half as often, both together give 8 years.
 - Children: 34 of 100 disagree at 18 without protection, 11 with a choice at 18, youth council and panel. The choice at 18 helps most.
 - Votes on rules: with a core limit of 20% of the votes and 30% turnout, the written limit fell in year 34 of one test run, and the share who take more rose to more than half of adults.
-- Building costs about EUR 7.8 billion for 20,000 people in Germany, with private gardens, storerooms, water channels and the reloading yard, and 15% for the unexpected. A backup of about EUR 0.7 billion comes on top, so about EUR 8.5 billion to start safely: in simulated starts the city used 106 to 312 million under normal conditions (10 runs) and 457 to 817 million under hard ones (5 runs, first 12 years), and usually paid its own bills after six to nine years. The simulator itself starts with 500 million, see "Safety fund". An earlier version without them gave 7.2 in Germany and 5.2 in Latvia. The range is wide.
+- Building costs about EUR 7.8 billion for 20,000 people in Germany, with private gardens, storerooms, water channels and the reloading yard, and 15% for the unexpected. A backup of about EUR 0.7 billion comes on top, so about EUR 8.5 billion to start safely: in simulated starts the city used 106 to 312 million under normal conditions (10 runs) and 457 to 817 million under hard ones (5 runs, first 12 years), and usually paid its own bills after six to nine years. The simulator starts with 700 million since 24.12.2026. An earlier version without the gardens, storerooms and channels gave 7.2 billion in Germany and 5.2 in Latvia. The range is wide.
 - Cities can pay for the next ones after about 6 years of waiting at the start.
 
 - Storerooms, channels and preparation on or off, 80 runs of 50 years: no measurable difference in normal years, because the food stores stay near 11 of 12 weeks. By the rules of the model, a storm, wildfire, failed harvest, blackout and flood in one year would cost 6.8 weeks of food with storerooms and 8.8 without, and 1.8 or 2.6 in a prepared city.
 
 ## Large test run, 23.12.2026
 
-- 1,000 random mixes of settings on the world map, ten futures each: 862 reached the goal, 138 did not. All of them are in `TESTS.csv`, with a setup code for each. 135 of the 138 failures did not allow newcomers or built no new cities. In the other 3 only 1 or 2 people asked to join a year for every 100. The page shows them under "The 1,000 test runs".
+- 1,000 random mixes of settings on the world map, ten futures each: 862 reached the goal, 138 did not. All of them are in `TESTS.csv`, with a setup code for each. 135 of the 138 failures did not allow newcomers or built no new cities. In the other 3 only 1 or 2 people asked to join a year for every 100. The page shows them under "The test runs". Two mistakes were found later: only 315 of the 1,000 mixes were really different, because the random number maker for the list repeated itself, and the world map had the Fiji bug described below. So the years are about ten too late.
 - About 740 city runs as well. One crash was found and fixed: a city with nobody aged 16 to 25 for the youth council. After that there were no crashes and no impossible numbers.
-- One setting changed at a time (140 cases, 30 years, 1,000 people): 130 cities stay fine. Six cities do badly on a single change: at most 15 hours of work a week, no robots at all, a first city paid fully with a loan, no trade with outside, retirement at 50 for everyone at once instead of step by step, and Integral with people who always want more.
+- One setting changed at a time (140 cases, 30 years, 1,000 people): 130 cities stay fine. Six cities do badly on a single change: at most 15 hours of work a week, no robots at all, a first city paid fully with a loan (partly a bug, see below), no trade with outside, retirement at 50 for everyone at once instead of step by step, and Integral with people who always want more.
 - On the world map the strongest settings are: whether newcomers may join, help between towns, how many people ask to join, and open borders.
+
+## Second large test run, 24.12.2026
+
+- 1,000 mixes, all different. Runs 1 to 315 use the 315 different mixes of the first round, runs 316 to 1,000 are new. All are in `TESTS_2.csv`, with a setup code for each. Runs on the world map: ten futures each. Runs of the first city: 15 years, 2,000 people, money scaled down to that size, backup EUR 700 million for 20,000 people unless the mix sets another amount.
+- "Works" means a comfort of at least 70% at the end and at most 8 weeks of shortages in years 11 to 15. "Collapsed" means under 40%, or at least 130 weeks of shortages in these five years. The rest "struggles".
+- First city: 429 work, 28 struggle, 543 collapse. World map: 910 reach the goal, middle case year 181. City works and goal reached: 418.
+- Of the 90 that miss the goal, 83 take in no newcomers or build no new cities.
+- 355 mixes keep seven things: people move in step by step, newcomers may join, no loan, at most 40 hours, 95% automation, quanta, trade. 89% of these cities work. Of the other 645 it is 18%.
+- Loan for the first city: none 55% work, a quarter 24%, half 12%, three quarters 5%, all 2%.
+- Backup: where a mix needed more than EUR 325 million, the city was played again with 500 instead of 700. Seven cities were saved by the 700, one did a little worse. Working cities use 137 million in the middle case, nine in ten less than 400.
+- 22 mixes were played again with 20,000 people: 21 ended the same way, one did better at full size.
+- Standard city at full size with 700 million and a loan for half the cost: no shortages in 50 years, 596 million of the backup used. With a loan for all of it: 1,248 weeks of shortages, then it recovers.
+- No crashes and no impossible numbers.
+- Bug found and fixed, world map: a place with no people in the data (Falkland Islands) broke the draw for new cities "anywhere in the world". All of them, about 4 in 10, landed in the first country of the list, Fiji, and were lost. After the fix the standard case comes about 8 years earlier.
+- Bug found and fixed, loan: a first city smaller than 20,000 people had to pay back the loan of a city of 20,000.
 
 ## Decisions so far
 
@@ -86,7 +101,7 @@ How people copy each other, how often towns vote yes, how fast a group gathers p
 
 ## Not done yet
 
-- The 1,000 test runs were made before the storerooms, channels, gardens and joint planning came in. Those runs use the world model, whose growth did not change.
+- The world map does not know whether the first city survives, and it does not look at the backup money. The runs of 24.12.2026 test both side by side, but they are not joined in one model.
 - Real income tax and social insurance. The model pays the host country EUR 1,000 a person each year.
 - Checks by a lawyer, a tax adviser, a city planner and an economist.
 - Results in older tables on the page come from earlier versions. The text beside each table says so.

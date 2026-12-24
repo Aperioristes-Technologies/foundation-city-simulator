@@ -18,7 +18,7 @@ const CONV=.3,CONVE=103000,moneyR=t=>{const ind=Math.min(.96,.15+.032*t);return 
 const START={new:['Build a new city for 20,000',20000,0],town:['Convert a town of 5,000',5000,12],district:['Convert one district of 2,000 first',2000,16]};
 function wsim(o,seed,full){const S0=START[o.start||'new'],ZP=(o.big||50)*1000,P1=(o.start||'new')==='new'?(o.size||20)*1000:S0[1];const r=rng(seed),n=WC.length,C=new Float64Array(n),old=[],cl1=new Uint8Array(n),stop=new Int32Array(n),dots=[],cnt=new Int32Array(n),H={seed,tot:[0],lvl:[1],dots,snap:full?[]:null,half:0,all:0,ev:[]},fx=dice(seed),wl=o.wld;
  const spot1=i=>{const [a,b,c,d]=WC[i].bb;for(let k=0;k<50;k++){const x=a+r()*(b-a),y=c+r()*(d-c);if(Math.abs(y)>66||k<30&&dryB(x,y)>.9&&r()<.85)continue;if(inC(WC[i],x,y))return[x,y]}return[(a+b)/2,(c+d)/2]};
- const pickC=w=>{let s=0;for(let i=0;i<n;i++)s+=w(i);let x=r()*s;for(let i=0;i<n;i++){x-=w(i);if(x<0)return i}return 0};
+ const pickC=w=>{let s=0;const q=new Float64Array(n);for(let i=0;i<n;i++){const v=w(i);if(v>0)s+=q[i]=v}let x=r()*s;for(let i=0;i<n;i++)if(q[i]){x-=q[i];if(x<0)return i}return 0};
  const found=(i,p,t,q=20000)=>{C[i]+=q;cnt[i]++;dots.push([p[0],p[1],t,i])};
  for(let i=0;i<n;i++)cl1[i]=r()<.35*wl&&!o.open?1:0;
  const c0=Math.max(0,whereIs(o.lon,o.lat));cl1[c0]=0;found(c0,[o.lon,o.lat],0,P1);for(let k=1;k<o.first;k++){/* the chosen countries first, chance decides the rest, always another country */const w0=o.at&&o.at[k-1],i=w0>=0&&!C[w0]?w0:pickC(i=>C[i]?0:WC[i].p);cl1[i]=0;found(i,spot1(i),0,P1)}
@@ -34,7 +34,7 @@ function wsim(o,seed,full){const S0=START[o.start||'new'],ZP=(o.big||50)*1000,P1
   let q=1;if(cris>0){cris--;q=.4}else if(r()<.03*wl){cris=2+Math.floor(r()*5);say(t,'A world crisis slows everything for '+cris+' years.')}
   /* the wider the choice of resources in the network, the less has to be bought and the faster new cities rise */
   kW=k;tW=t;rich=cover();H.cov.push(full?Array.from(cov):rich);const mf=.92+.16*mc,g=Math.min(buildR(t,tot,o.bl,hum,fus)*mf*(.7+.6*rich),ASK*o.ask*(o.askN??9)/9*(.8+.4*rich))*q,hands=buildR(t,tot,o.bl,hum,fus)*mf/CONV,sw=t>(S0[2]||16)?Math.min(.035*o.sw*(1-.6*Math.min(1.5,wl)*(o.open?0:cl(wl*(.1+.08*Math.log2(Math.max(1,tot/20000)))))*(1-s)),Math.max(hands,S0[2]?.06:0),moneyR(t)*mf)*q:0,L=old[t-Math.min(S0[2]?6:9,Math.round(10/Math.sqrt(.92+.019*t)))];if(o.start==='district'&&t===8){for(let i=0;i<n;i++)if(C[i])C[i]+=8000;say(t,'The rest of the first town joins, 10,000 people in all.')}let nw=0;born=conv=0;join.set(C);
-  for(let i=0;i<n;i++){const P=WC[i].p*k,c=C[i];
+  for(let i=0;i<n;i++){const P=Math.max(WC[i].p*k,1e5),c=C[i];
    if(cl1[i]){if(!(i===c0&&hO>0)&&r()<(.006+.15*s)/Math.max(.3,wl)){cl1[i]=0;if(c>1e5||WC[i].p>5e7)say(t,WC[i].n+' opens up to the new cities.')}}else if(!o.open&&(i!==c0||t>5)){if(r()<.004*wl*(1-s)*(1-s)*(1-Math.min(1,c/P))){cl1[i]=1;if(c>0||WC[i].p>5e7)say(t,WC[i].n+' blocks new cities.')}}
    if(!c)continue;if(o.risk!==false&&o.sw>0&&t>16&&!(stop[i]>t)&&r()<.012*(1-.7*pr)*(1-Math.min(1,c/P))){const y=2+Math.floor(r()*4);stop[i]=t+y;say(t,'Protests in '+WC[i].n+'. No town there switches for '+y+' years.')}
    if(cl1[i]){C[i]=c*.99;continue}
