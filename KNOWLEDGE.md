@@ -96,3 +96,7 @@ How people copy each other, how often towns vote yes, how fast a group gathers p
 - Test every change with several seeds. One run says little.
 - Change one thing at a time and keep the seed.
 - Say clearly which numbers are guesses.
+
+## Power and water in numbers (24 December 2026)
+
+Function `useOf` adds up what the city uses: about 10,000 kWh a person a year, all electric (Germany today: 526 TWh in 2025, about 6,300 a person, plus oil and gas), and 121 litres of drinking water a person a day (BDEW, 2023), of which 45 hot is a guess. The split between users is an estimate. Production comes from the same weekly balance that fills the batteries (`S.pm`, `S.pq`), and `S.eh` keeps yearly averages. The first fleet of robots (`fleet`, per 20,000 people) can be chosen next to the options. Each costs EUR 35,000. The side view shows both AIs and what each is doing (`AIS`).
