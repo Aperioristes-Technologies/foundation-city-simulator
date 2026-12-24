@@ -68,9 +68,17 @@ Every vote counts the same. Experts and the AI bring facts, and people decide.
 
 At least 50% of all residents must vote, or nothing changes.
 
-- **Everyday rules**, such as quiet hours or pets: more than 50% of the votes.
-- **Big changes**, such as working hours or how quanta work: at least 60% of the votes.
-- **The core**: at least 75% of the votes, in two votes a year apart. The core is equal pay, the one step up, the same level for all of humanity, leaving or treatment for serious crime, the citizen panel and the recall. The council can never change it.
+There are three kinds of rules. The more a rule means for everyone, the more people must agree.
+
+- **Everyday rules: more than 50% of the votes.** Small things about living side by side. If the vote turns out to be a mistake, it is easy to change back. Examples: quiet hours, pets, guests, or how long the clubs stay open.
+- **Big changes: at least 60% of the votes.** Rules that change how everyone works and lives, for years to come. Examples: a shorter working week, more holiday, how quanta fade, the size of new homes, or the age for the council. They can change, but not by a narrow majority.
+- **The core: at least 75% of the votes, in two votes a year apart.** The six rules that make the city what it is. Without them a few people could slowly take more for themselves or hold on to power, and the city would turn into the old system again. The council can never change them:
+  - **Equal pay.** Every hour of work earns the same, whatever the job.
+  - **One step up, and no more.** Nobody lives more than one level above the rest, and only until everyone has caught up.
+  - **The same level for all of humanity.** Living standards stop at level 2 until everyone on Earth has it.
+  - **The citizen panel.** 50 people drawn by lot can stop a council decision.
+  - **Recall.** Residents can vote a council member out at any time.
+  - **Leave or get better.** After a serious crime people leave, or get treatment and a way back.
 
 ## When a rule is broken
 
