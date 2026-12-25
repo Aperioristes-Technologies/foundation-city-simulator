@@ -67,6 +67,13 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 - Bug found and fixed, world map: a place with no people in the data (Falkland Islands) broke the draw for new cities "anywhere in the world". All of them, about 4 in 10, landed in the first country of the list, Fiji, and were lost. After the fix the standard case comes about 8 years earlier.
 - Bug found and fixed, loan: a first city smaller than 20,000 people had to pay back the loan of a city of 20,000.
 
+## Robots on the first day
+
+- The model uses one average robot, not brands: 35% of a trained person's speed at hands-on work, 40 useful hours a week, so 0.4 people. Price EUR 35,000 on average.
+- 35% is the middle of the 20 to 50% that human-shaped robots reach in factory trials today. Robots built for one job are often faster.
+- In one run with 20,000 people one robot replaced about 0.65 people in year 3. The growth is a guess.
+- The page shows a counter with year, month and day. One model week is a 52nd of a year.
+
 ## Decisions so far
 
 These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on the model should know them before changing something.
