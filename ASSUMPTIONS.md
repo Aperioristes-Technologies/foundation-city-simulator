@@ -21,3 +21,20 @@ These numbers are guesses. Each has a slider under "Assumptions" on the page.
 | `a_exp` | Experts who leave, compared with normal. Only when that What if is on | 12 | 1 to 30 |
 | `a_y0` | Towns that say yes when there is little proof. Of 100 towns that vote | 0.4 | 0 to 1 |
 | `a_y1` | Towns that say yes when there is a lot of proof. Of 100 towns that vote | 0.9 | 0 to 1 |
+
+## Human behaviour (26 December 2026)
+
+Nine settings, each with a switch and a strength. The effects are described in books and studies, the strengths are guesses. 1 is the start guess, 0 means no effect.
+
+| Switch | Strength | What it means | Start | Range |
+|---|---|---|---|---|
+| `hP` | `v_p` | Shared purpose. The founders believe in the idea. Their children and grandchildren may believe in it less. | 1 | 0 to 3 |
+| `hT` | `v_t` | Tipping point. When enough people live by other habits, good or bad, the rest follow quickly. | 0.25 | 0.1 to 0.45 |
+| `hS` | `v_s` | Respect and status. People compare themselves with those just above them, and get used to every improvement. | 1 | 0 to 3 |
+| `hC` | `v_c` | Childhood. How children are cared for shapes their mood and honesty about 20 years later. | 1 | 0 to 3 |
+| `hB` | `v_b` | Belonging and loneliness. People who feel alone are more often low, ill or gone. | 1 | 0 to 3 |
+| `hR` | `v_r` | Trust and rumours. A false story can spread, slow decisions down and make people leave. Different words for the same thing make it worse. | 1 | 0 to 3 |
+| `hE` | `v_e` | Skilled people leave first. Very able people expect recognition, and go when they miss it. | 1 | 0 to 3 |
+| `hN` | `v_n` | Old families and newcomers. The founders can slowly become a closed group. | 1 | 0 to 3 |
+| `hD` | `v_d` | Forgetting the goal. A council can start to look after its own standing instead of the first aim. | 1 | 0 to 3 |
+| | `v_g` | Size of the groups people live in. 50, 150 and 500 hold together best | 150 | 50 to 20000 (no groups) |

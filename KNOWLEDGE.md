@@ -94,13 +94,43 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - Outside lorries stop at a reloading yard before the east gate. The city's own carts take the goods through a tunnel to the storerooms. A second yard opens above 40,000 people.
 - Houses stand about 15 metres apart, on plots of about 690 square metres, for privacy. The rule `yard` holds the plot width (1, 1.6 or 2.2).
 - Footpaths and cycle roads lead to every wood and lake, so nobody walks through the fields.
+- Since 26.12.2026 the water is open on both city maps: small streams and ponds between the houses, a stream round each house circle, brooks between the circles, wide channels in the fields. Functions `chC`, `chP`, `chCkm`, `chDraw`.
 - Lined water channels follow the borders between the fields, each with its own gate, fed from three sources. Beside four of the eight avenues there are natural fish ponds, beside the other four orchards.
 - Fruit trees in gardens, along paths and in orchards are counted as food: about 33,000 trees, 1,300 tonnes a year when grown, about 90% of the fruit 20,000 people need.
 - Two goals: first everyone in the city at level 2, then all of humanity living equally. The second goal follows the number of people on Earth.
 - Shortages should fade as cities join: shared sources, recycling and planning together. See `coord` and `recyR`. Both are guesses.
 - The side view shows how full every storeroom is, in percent. The model keeps food as one number; the fill level of each room through the year is an estimate around it (`LVL`, `SEA`). The main AI sits straight under the central dome, below the storerooms, with a shaft of its own.
 - The pictures of the big city show it built upwards, with terraces of 15 to 20 floors. The simulator is more careful: flats have five floors up to 20,000 people and one more for each further 20,000 (nine at 100,000), schools two to four, and houses one to three, depending on the family. Rule `tall`, functions `flF`, `scF`, `hoF`, `ddN`. The extra cost, 2% of a flat for each floor above five, is a guess.
-- 20 pictures of the city (version 2) were made with an image AI on 23. and 24.12.2026, in the style the founders like best: warm evening light, sand coloured printed houses, big gardens. They are impressions, not plans, and they open with the button "How it could look" on the page, not in this package. Lamps shine only downwards. Lighting is not in the model yet.
+- 28 pictures of the city were made with an image AI on 23., 24. and 26.12.2026, the last eight of rivers and ponds, in the style the founders like best: warm evening light, sand coloured printed houses, big gardens. They are impressions, not plans, and they open with the button "How it could look" on the page, not in this package. Lamps shine only downwards. Lighting is not in the model yet.
+
+## Human behaviour (26 December 2026)
+
+Function `human(S)`, every four weeks, with its own random numbers. With all nine switches off a run is exactly the same as before. State in `S.hu`, people carry `pu` (purpose), `be` (belonging), `cc` (care as a child), `jw` (when they moved in), `fd` (founder), and the sums `uM` (motivation), `uD` (mood), `uL` (wish to leave), `uZ` (risk of death).
+
+- Shared purpose (`hP`): founders start high. Children take 60% from their parents and 40% from the city. Culture, schools, accepted votes and belonging keep it up.
+- Tipping point (`hT`): when more than a quarter of adults do not live by the rules for three months, others follow. It can turn back the same way.
+- Respect and status (`hS`): the difference between levels causes envy, and joy about a new level fades after about four years.
+- Childhood (`hC`): care from parents, school and city shapes mood, honesty and skill at 18.
+- Belonging (`hB`, group size `v_g`): grows slowly, newcomers start low. Lonely people are low more often, die earlier and leave.
+- Trust and rumours (`hR`): false stories spread from person to person and slow the council. Open records and information centres stop them sooner.
+- Skilled people (`hE`): leave when they get no recognition. Their knowledge is missing for a few years.
+- Newcomers (`hN`): tension grows when many arrive at once or founders hold the council.
+- Forgetting the goal (`hD`): the council drifts. Citizen panels, recall, open records and young members pull it back.
+- They act in the first city and in its own network, not on the world map.
+- Setup codes made from now on end with `zy~1`. Codes without it switch the nine settings off, so old test runs stay the same.
+- Sources: Sosis (communes), Centola (tipping point), Veblen, Gilligan, Sapolsky, CDC 2019, Holt-Lunstad 2015, Dunbar and Sosis 2018, Twin Oaks, Kropotkin, Fresco (Designing the Future).
+
+## Third large test run, 26.12.2026
+
+- The same 1,000 mixes as in `TESTS_2.csv`, with human behaviour: each of the nine switches on in 80% of the mixes, strengths and group size random. First city only, 2,000 people. All are in `TESTS_3.csv`.
+- After 40 years: 323 work, 40 struggle, 637 collapse. The same mixes without human behaviour: 464, 21 and 515.
+- The 363 cities that had not collapsed were played on to year 500: 220 work, 31 struggle, 112 collapse or empty. Of the 323 that worked after 40 years 216 still work.
+- Rule for "works": comfort at least 70%, at most 8 weeks of shortages in the last five years, at least half of the people still there. Under a quarter of the people counts as collapsed. 12 cities that grew to three times their size were stopped and judged there.
+- 63 of the 323 shrink to less than half, and in 62 of them the people who stay live well. More people leave than are born or move in.
+- Standard city, all nine at normal strength, 500 years, seeds 5, 77, 123 and 2024: always full, comfort about 94%, no shortages, level 2 after 22 to 24 years.
+- What matters over 500 years, share of the 323 that last: very high outside offers for experts 33% (without 75%), 2.4 wished children 89% (one child 57%), groups of 150 78% (no fixed size 52%), all four protections 71% (one or more missing 51%), broken rules became the habit 19% (else 73%), purpose at strength 1.5 or more 39% (else 73%).
+- These are differences between random mixes, not proofs of a cause.
+- `step(S)` now runs its two big loops over people as the small functions `ppA` and `ppB`. The results are exactly the same, and in the first decades it runs several times faster in the browser.
 
 ## Guesses that matter most
 

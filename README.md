@@ -18,6 +18,7 @@ Open `index.html` in a browser. Nothing has to be installed. The font comes from
 - `ASSUMPTIONS.md`: the guesses behind the results.
 - `TESTS.csv`: the 1,000 test runs of 23.12.2026, one line for each, with setup code. Only 315 of the mixes are different, see `KNOWLEDGE.md`.
 - `TESTS_2.csv`: the 1,000 test runs of 24.12.2026, with the result of the first city as well.
+- `TESTS_3.csv`: the same 1,000 mixes on 26.12.2026 with human behaviour, first city only, after 40 and after 500 years.
 - `KNOWLEDGE.md`: how the model works, what the tests showed and what is only a guess. Give it to an AI such as Claude to go on from here.
 
 ## Change it

@@ -22,7 +22,7 @@ const coord=p=>.25*(1-Math.exp(-Math.max(0,p-20000)/3e6)),recyR=t=>.07+.73*(1-Ma
 const selfMake=(S,k)=>{const [,,a,b,c]=IMP[k],own=a+(b-a)*Math.pow(S.ai,1.15);if(k!=='chips')return own+(c-b)*S.fab*Math.pow(S.ai,1.15);return Math.max(own,S.fab<.15?a+(.4-a)*S.fab/.15:.4+(c-.4)*Math.pow((S.fab-.15)/.85,1.4))};
 const JW=[['food',.14],['water',.03],['energy',.07],['goods',.1],['homes',.13],['fix',.17],['teach',.05],['care',.187],['trade',.08],['chips',.01],['rescue',.02],['arts',.013]],pick=r=>{let x=r();for(const [s,w] of JW)if((x-=w)<0)return s;return'care'};
 const CATCH=11,EVER=12;
-const base0={bonus:.3,years:11,auto:.95,credits:true,local:true,bias:false,skill:0,kids:1.34,wish:true,aisp:1,last:2.5,trade:true,chips:true,join:true,ban:true,last2:true,alarm:true,pass:.5,guide:true,inv:1,world:1,store:26,build:.2,spread:3,loan:0,guard:true,diet:true,vert:.5,place:'eu',tun:true,cellar:true,yard:1.6,canal:true,fruit:true,rehab:true,tall:true,cap:40,ai0:0,craft:true,wave:true,safe:700,host:1000,mk:4,imp:1,hard:4,save:true,fade:true,tune:true,rooms:150,garden:.6,prior:2,age:50,phase:true,lim:25,keep:.35,fleet:5000,geo:.2,topL:2,big:50,fx:false,wild:true,lend:true,grow:true,games:true,info:false,size:20,ahead:0,help:true,half:true,noW:true,lvF:true,visit:true,a_unf:0.15,a_join:10000,a_ask:9,a_idle:1.5,a_help:2,a_half:1.25,rcy:true,facs:true,roads:true,xh:true,a_xh:.2,a_talk:0.4,a_copy:1,a_kid:0.35,a_pow:1,a_eye:1,a_host:0.03,a_aix:6,a_exp:12,a_y0:0.4,a_y1:0.9,vTurn:.5,vDay:.5,vBig:.6,vCore:.75,core:true,pg:false,gn:false,hg:false,af:false,bd:false,pEx:true,nxt:3,pPan:true,pRec:true,pAI:true,pY18:true,pYou:true,kA:2400,kH:3200,kK:1800,kE:2100,sqm:40,fair:.35,line:true,open:false,risk:true,hol:true,back:true,air:true,leave:true};
+const base0={bonus:.3,years:11,auto:.95,credits:true,local:true,bias:false,skill:0,kids:1.34,wish:true,aisp:1,last:2.5,trade:true,chips:true,join:true,ban:true,last2:true,alarm:true,pass:.5,guide:true,inv:1,world:1,store:26,build:.2,spread:3,loan:0,guard:true,diet:true,vert:.5,place:'eu',tun:true,cellar:true,yard:1.6,canal:true,fruit:true,rehab:true,tall:true,cap:40,ai0:0,craft:true,wave:true,safe:700,host:1000,mk:4,imp:1,hard:4,save:true,fade:true,tune:true,rooms:150,garden:.6,prior:2,age:50,phase:true,lim:25,keep:.35,fleet:5000,geo:.2,topL:2,big:50,fx:false,wild:true,lend:true,grow:true,games:true,info:false,size:20,ahead:0,help:true,half:true,noW:true,lvF:true,visit:true,a_unf:0.15,a_join:10000,a_ask:9,a_idle:1.5,a_help:2,a_half:1.25,rcy:true,facs:true,roads:true,xh:true,a_xh:.2,a_talk:0.4,a_copy:1,a_kid:0.35,a_pow:1,a_eye:1,a_host:0.03,a_aix:6,a_exp:12,a_y0:0.4,a_y1:0.9,vTurn:.5,vDay:.5,vBig:.6,vCore:.75,core:true,pg:false,gn:false,hg:false,af:false,bd:false,pEx:true,nxt:3,pPan:true,pRec:true,pAI:true,pY18:true,pYou:true,kA:2400,kH:3200,kK:1800,kE:2100,sqm:40,fair:.35,line:true,open:false,risk:true,hol:true,back:true,air:true,leave:true,hP:true,hT:true,hS:true,hC:true,hB:true,hR:true,hE:true,hN:true,hD:true,v_p:1,v_t:0.25,v_s:1,v_c:1,v_b:1,v_r:1,v_e:1,v_n:1,v_d:1,v_g:150};
 const PRE={
  all:{n:'Your rule, all combined',t:'Integral credits, Fresco\'s city and robots, things built to last, and your rule: a breakthrough or a life\'s work lifts one person a step, until the whole city reaches that step.',r:{...base0}},
  integral:{n:'Integral',t:'Quanta for work, 15% more for skilled and hard jobs, no breakthrough bonus. Things are built to last.',r:{...base0,bonus:0,skill:.15,line:false}},
@@ -46,7 +46,7 @@ const FADE=Math.pow(.7,1/52);
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 function person(S,age,kin){const r=S.r,b=()=>(r()+r()+r())/3;
  const sex=r()<.5?1:0,nl=sex?NF:NM;
- return{id:S.nid++,name:nl[Math.floor(r()*nl.length)],sur:kin?kin.sur:SUR[Math.floor(r()*SUR.length)],sex,par:0,mum:0,dad:0,kids:[],last:-99,age,drive:cl(.38+b()*.6),lazy:age>=18&&r()<.16,amb:b(),tal:Math.exp((b()-.5)*3.2),sk:.9+b()*.2,study:0,learn:0,hon:r(),mot:.65,burn:0,sick:0,job:pick(r),since:S.w,cred:30,wins:0,bon:[],top:0,worth:0,proj:null,low:0,flag:null,home:kin?kin.home:Math.floor(r()*216),fr:r()*14,cool:0,soc:r(),mind:.6,mt:r(),mean:.8,comf:.7,why:'',gone:false,times:0,felon:0,epid:0,exiled:0,art:r(),form:Math.floor(r()*9),artY:Math.max(0,(age-18)*.45*r()),gift:0,seat:0,terms:0,occ:-1,like:-1,goal:-1,until:22,own:true,ex:.75,acc:1}}
+ return{id:S.nid++,name:nl[Math.floor(r()*nl.length)],sur:kin?kin.sur:SUR[Math.floor(r()*SUR.length)],sex,par:0,mum:0,dad:0,kids:[],last:-99,age,drive:cl(.38+b()*.6),lazy:age>=18&&r()<.16,amb:b(),tal:Math.exp((b()-.5)*3.2),sk:.9+b()*.2,study:0,learn:0,hon:r(),mot:.65,burn:0,sick:0,job:pick(r),since:S.w,cred:30,wins:0,bon:[],top:0,worth:0,proj:null,low:0,flag:null,home:kin?kin.home:Math.floor(r()*216),fr:r()*14,cool:0,soc:r(),mind:.6,mt:r(),mean:.8,comf:.7,why:'',gone:false,times:0,felon:0,epid:0,exiled:0,art:r(),form:Math.floor(r()*9),artY:Math.max(0,(age-18)*.45*r()),gift:0,seat:0,terms:0,occ:-1,like:-1,goal:-1,until:22,own:true,ex:.75,acc:1,bg:undefined,bw:undefined,hy:undefined,pre:undefined,owed:undefined,hh:undefined,hm:undefined,hq:undefined,ha:undefined,hs:undefined,lot:undefined,lh:undefined,hb:undefined,pr:undefined,fd:undefined,jw:undefined,pu:undefined,be:undefined,cc:undefined,c18:undefined,uL:undefined,uW:undefined,uM:undefined,uD:undefined,uZ:undefined,lvE:undefined,xy:undefined,rt:undefined,rob:undefined,tj:undefined,wasR:undefined,ur:undefined,ad:undefined,up:undefined,gn:undefined,uc:undefined,uw:undefined}}
 function make(rules,seed,N=2000){const Z=v=>Object.fromEntries(SEC.map(s=>[s,v]));const S={N,de:Array(8).fill(.62),op:Array(8).fill(0),by:{},handled:0,medY:0,dAge:81,ind:.8,cw:.07,tw:.015,rules:{...rules},w:0,nid:1,seed,people:[],flags:[],fid:1,tech:Z(1),stock:{...Z(6),food:10,care:3,teach:3},level:1,lift:0,lv:[[0,1]],batt:.5,gust:1,wins:0,short:0,shock:0,news:[],hours:.85,eff:.62,suf:1,caught:0,ai:0,jobs:0,took:[],broken:[],brk:0,rep:0,repY:0,school:1,cash:N*600,store:26,sup:1,price:1,block:0,sold:0,bought:0,indep:.15,il:[[0,.15]],base:N,fab:0,fabY:[],queue:0,j:0,jt:0,refused:0,cr:{n:0,y:0,ly:0,ban:0,clear:0,wrong:0,aiWrong:0,missed:0,log:[]},em:{n:0,y:0,ly:0,min:8,fire:0,med:0,saved:0,avg:0,flood:0,epi:0,sick:0,base:0,log:[]},epi:0,imm:0,xy:0,iy:0,comf:.65,why:{},need:{},low:.16,reg:{birth:[],death:[],pair:[],join:[]},b:0,d:0,yl:[],pop:[]};
  S.ai=rules.ai0||0;const r=S.r=rng(seed);S.r2=rng(seed^0x5bd1e995);S.fx=dice(seed);S.mod=0;S.gm={n:0,w:0,log:[]};S.ql=[];S.ec=[];S.ms=[];S.lf=rules.place==='map'&&rules.loc?locF(rules.loc.lat,rules.loc.lon,seed):null;S.fus=S.hum=0;S.cds=newCds();S.net=newNet();S.hz=newHz();S.wv=[];S.wvN=0;newFund(S);S.cash=S.base*600;S.gifts=0;S.giftLog=[];S.cul=.15;S.newT=1;S.makers=0;S.forms=Array(9).fill(0);S.wf=1;S.fit1=0;Object.assign(S,{free:1,rb:0,lq:0,first:.6,miss:0,spark:0,invN:0,invNo:0,invU:0,invBig:0,invLog:[],invC:{},pipe:[],tl:[[0,1]],have:[],tr:[],nd:[],ft:[],gap:[],fit:Object.fromEntries(SEC.map(s=>[s,1])),jn:null});
  for(let i=0;i<N;i++){const x=r(),a=x<.14?r()*15:x<.42?15+r()*25:x<.78?40+r()*25:x<.935?65+r()*15:80+r()*15;S.people.push(person(S,a))}
@@ -273,7 +273,7 @@ function reach(S,P1){const n=S.net,R=S.rules,r=S.r2,w=R.open?0:R.world,yr=S.w/52
  if(n.cz>0)n.cz--;else if(R.world&&r()<.0075*R.world){n.cz=8+Math.floor(r()*20);nlog(S,'A world crisis slows everything for '+Math.round(n.cz/4)+' years.')}
  if(blocked(S))n.hb[0]=1;const rh=Math.max(0,1-h/PH)*(1-n.hb.reduce((a,b)=>a+b,0)/nh),ro=Math.max(0,1-n.o/Math.max(1,(E-PH)*(1-n.cl))),op=1-n.hb.reduce((a,b)=>a+b,0)/nh,a=h*rh,b=n.o*(ro+.5*(1-ro)*(1-n.cl)*(1-s))+.5*h*Math.min(1,h/PH)*op*ro*(1-s);n.fh=a+b>0?a/(a+b)*(1-.12*(1-s)):0;return (a+b)/Math.max(1,P1)*(n.cz>0?.4:1)}
 /* news of unfairness travels slowly. When others clearly live better, far fewer towns vote yes and fewer people ask to join. How strongly is a guess */
-const passV=(S,P)=>(S.rules.a_y0+(S.rules.a_y1+.02-S.rules.a_y0)*prV(P))*(1-(S.rules.fair??.35)*(S.net.rep||0));
+const passV=(S,P)=>(S.rules.a_y0+(S.rules.a_y1+.02-S.rules.a_y0)*prV(P))*(1-(S.rules.fair??.35)*(S.net.rep||0))*(S.hu?S.hu.jo:1);
 const pipeP=S=>(S.net.tq||[]).reduce((a,t)=>a+t[1],0);
 const JOIN=10000;
 function hostile(S){const n=S.net,R=S.rules;if(!R.hg){if(n.hg&&n.hg.on)n.hb[0]=0;n.hg=null;return}const H=n.hg||(n.hg={r:rng(S.seed^0x6d2b11c3),on:0,s:0,e:0,n:0,t:0}),r=H.r;
@@ -323,9 +323,9 @@ function network(S){const Q1=S.queue,n=S.net,R=S.rules,r=S.r2,yr=S.w/52,P=netPop
  {const P2=S.np=netPop(S);if(!S.g1&&S.level>=2){S.g1=S.w;S.news.push({cds:'First goal reached: everyone in the city lives at level 2'})}if(!S.g2&&P2>=.98*earth(yr)){S.g2=S.w;S.news.push({cds:'Second goal reached: everyone on Earth lives equally, '+(earth(yr)/1e9).toFixed(1)+' billion people'})}}
  n.pl.push([S.w,netPop(S)])}
 /* people who decide to go: unhappy, young and single, or skilled people drawn by higher pay outside */
-function leave(S){if(!S.rules.lvF)return;if(S.bd){if(!S.rules.bd)S.bd=null;else S.bd.l*=S.rules.pEx?.97:.985}const r=S.r2,n=S.net,k=.00045*S.rules.world*(1-.35*n.hos)+.00015;let any=0;
- for(const p of S.people){if(p.age<18||p.age>62||p.gone||p.seat||p.proj)continue;const sk=p.occ>=0&&OCC[p.occ].t>=4,un=p.comf<.55,q=k*(1+(un?4:0)+(p.mind<.42?1.5:0)+(sk?S.rules.bd?S.rules.pEx?S.rules.a_exp*.42:S.rules.a_exp:1:0)+(p.gn?8:0)+3*(S.gp?S.gp.env:0)+(!p.par&&p.age<35?1:0)-(p.kids.length?.4:0));if(r()>q)continue;
-  if(p.gn&&S.yg)S.yg.out++;if(sk&&S.rules.bd){const e=S.bd||(S.bd={n:0,l:0});e.n++;e.l=Math.min(1,e.l+2.5/S.N*(S.rules.pEx?.5:1))}const w=p.gn?'grew up here and does not agree with the rules':un?'not comfortable here':p.mind<.42?'felt low or lonely':sk?'higher pay outside':'wanted a different life';n.why[w]=(n.why[w]||0)+1;const go=x=>{if(x&&!x.gone){x.gone=true;S.map.delete(x.id);n.left++;n.leftY++;any=1;if(x.occ>=0&&x.age>=18&&OCC[x.occ].t>=4)n.skilled++;if(x.flag){const f=S.flags.find(z=>z.id===x.flag);if(f)f.done=x.name+' has left the city.'}}};
+function leave(S){if(!S.rules.lvF||S.people.length<60)return;if(S.bd){if(!S.rules.bd)S.bd=null;else S.bd.l*=S.rules.pEx?.97:.985}const r=S.r2,n=S.net,k=.00045*S.rules.world*(1-.35*n.hos)+.00015;let any=0;
+ for(const p of S.people){if(p.age<18||p.age>62||p.gone||p.seat||p.proj)continue;const sk=p.occ>=0&&OCC[p.occ].t>=4,un=p.comf<.55,q=k*(1+(un?4:0)+(p.mind<.42?1.5:0)+(sk?S.rules.bd?S.rules.pEx?S.rules.a_exp*.42:S.rules.a_exp:1:0)+(p.gn?8:0)+3*(S.gp?S.gp.env:0)+(!p.par&&p.age<35?1:0)-(p.kids.length?.4:0)+(p.uL||0));if(r()>q)continue;
+  if(p.gn&&S.yg)S.yg.out++;if(sk&&S.rules.bd){const e=S.bd||(S.bd={n:0,l:0});e.n++;e.l=Math.min(1,e.l+2.5/S.N*(S.rules.pEx?.5:1))}if(S.hu&&sk&&S.rules.hE){S.hu.ex++;S.hu.br=Math.min(.4,S.hu.br+1.6/S.N*(S.rules.pEx?.6:1))}const w=p.gn?'grew up here and does not agree with the rules':p.uW&&S.hu?HWY[p.uW]:un?'not comfortable here':p.mind<.42?'felt low or lonely':sk?'higher pay outside':'wanted a different life';n.why[w]=(n.why[w]||0)+1;const go=x=>{if(x&&!x.gone){x.gone=true;S.map.delete(x.id);n.left++;n.leftY++;any=1;if(x.occ>=0&&x.age>=18&&OCC[x.occ].t>=4)n.skilled++;if(x.flag){const f=S.flags.find(z=>z.id===x.flag);if(f)f.done=x.name+' has left the city.'}}};
   const m=S.map.get(p.par);go(p);go(m);for(const id of p.kids){const c=S.map.get(id);if(c&&c.age<18)go(c)}}
  if(any)S.people=S.people.filter(p=>!p.gone)}
 /* ---------- what threatens people today: [name, chance a year, grows with warming, effect(S, prepared)] ---------- */
@@ -527,8 +527,8 @@ function young(S){const G=S.yg||(S.yg=newYg(S)),R=S.rules,r=G.r;if(!R.gn){if(G.n
 const newRv=S=>({r:rng(S.seed^0x44d1c7a3),n:[0,0,0],ok:[0,0,0],few:0,lock:0,pend:null,ad:.4,last:[],log:[]});
 const RVT=[['quiet hours','pets in shared gardens','opening times of the clubs','guest stays','noise in workshops','parking for bikes'],['shorter working weeks','more holiday','how quanta fade','the size of new homes','the age for the council'],['ending the written limit on taking more']];
 function ruleVote(S){const V=S.rv||(S.rv=newRv(S)),R=S.rules,r=V.r,g=()=>(r()+r()+r()+r()-2)*1.73,say=t=>{V.log.unshift([S.w,t]);if(V.log.length>10)V.log.pop()},pc=x=>Math.round(x*100)+'%';
- const x=r(),k=V.pend&&S.w>=V.pend.at?3:x<.6?0:x<.9?1:2,K=Math.min(2,k),n1=RVT[K][Math.floor(r()*RVT[K].length)],turn=cl(.62+.1*g()),h=S.yg?S.yg.sh:0,a=S.ah?S.ah.sh:0,p=S.gp?S.gp.g:0;
- let sup=cl(K===0?.55+.13*g():K===1?.5+.13*g():.12+.9*h+.8*a+.35*p+.07*g());if(k===3)sup=cl(.5*sup+.5*V.pend.s);const lim=[R.vDay,R.vBig,R.vCore][K];
+ const x=r(),k=V.pend&&S.w>=V.pend.at?3:x<.6?0:x<.9?1:2,K=Math.min(2,k),n1=RVT[K][Math.floor(r()*RVT[K].length)],turn=cl(.62+.1*g()-(S.hu?S.hu.tn:0)),h=S.yg?S.yg.sh:0,a=S.ah?S.ah.sh:0,p=S.gp?S.gp.g:0;
+ let sup=cl(K===0?.55+.13*g():K===1?.5+.13*g():.12+.9*h+.8*a+.35*p+.07*g()+(S.hu?(S.hu.norm<0?.25:0)+.15*S.rules.v_n*S.hu.sp:0));if(k===3)sup=cl(.5*sup+.5*V.pend.s);const lim=[R.vDay,R.vBig,R.vCore][K];
  if(K===2&&S.coreLost)return;V.n[K]++;if(K===2&&!R.core){V.lock++;say('Some residents asked for '+n1+'. The core is locked, so there was no vote.');return}
  const res=pc(sup)+' for it, '+pc(turn)+' voted';if(turn<R.vTurn){V.few++;if(k===3)V.pend=null;say('Vote on '+n1+': '+res+'. Too few people voted.');if(K<2)V.last.push(0)}
  else{const ok=K===0?sup>lim:sup>=lim;if(K<2){V.last.push(ok?1:0);if(ok)V.ok[K]++;say('Vote on '+n1+': '+res+'. '+(ok?'Accepted.':'Not enough.'))}
@@ -547,13 +547,65 @@ function youth(S){const C=S.cds,Y=S.yc||(S.yc={r:rng(S.seed^0x13c6b7e9),m:[],t:-
 const youthW=S=>{let y=0,n=0;for(const p of S.people)if(p.age>=16){n++;if(p.age<26)y++}const q=n?y/n:0,m=S.yc?S.yc.m.filter(Boolean).length:0;S.yShare=q;return m?S.cds.council.length*q/Math.max(.05,1-q)/m:0};
 const seats=S=>S.cds.council.concat(S.yc?S.yc.m.filter(Boolean):[]);
 const checkIt=(S,it,yes)=>{const P=S.pn;if(!yes||!S.rules.pPan||!P)return false;P.chk++;const o=it.o[it.win];if(P.r()<.05+.5*Math.max(0,o.v-.1)+.4*(S.gp?S.gp.g:0)){P.no++;return true}return false};
-function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4===2){grab(S);young(S);panel(S)}if(!S.free&&S.cds.council.length)youth(S);if(!S.free&&S.w>0&&S.w%26===3)ruleVote(S);if(S.w%13===1||!S.kc)kcal(S);const KR=S.kc.avg/S.kc.need,SF=sfOf(S);const EV=cl((S.ah?S.ah.env:0)+(S.gp?S.gp.env:0));RETA=S.reta??(S.rules.phase?67:S.rules.age);RETG=Math.min(S.rules.age,RETA);KEEP=S.rules.keep;const R=S.rules,r=S.r,P=S.people;S.w++;S.N=P.length;
+/* ---------- human behaviour: nine settings, each with a switch (h..) and a strength (v_..). Every strength is a guess.
+   Runs every four weeks with its own random numbers, so with all nine off nothing changes.
+   Sources: Sosis 2003 (communes without religion ended sooner), Centola 2018 (a quarter can turn the rest), Veblen 1899 (people compare upwards, aims drift into status),
+   Gilligan and Sapolsky (shame, feeling poor), CDC 2019 (childhood and depression), Holt-Lunstad 2015 (loneliness and early death), Dunbar and Sosis 2018 (groups of 50, 150, 500),
+   Twin Oaks (able members left first), Kropotkin 1902 (old families against newcomers), Fresco (words that mean different things) */
+const HBK=['hP','hT','hS','hC','hB','hR','hE','hN','hD'];
+const RUM=['the AI listens to every home','the food will not last the winter','the council keeps the best homes for itself','the quanta are counted wrongly','the water is not safe','the founders want to sell the city'];
+const HWY={p:'no longer believed in the idea',s:'felt others were better off',b:'did not find friends here',r:'believed a false story',e:'wanted more recognition',n:'was never fully accepted'};
+/* people live together best in groups of about 50, 150 or 500. Between those sizes it is a little worse, in a crowd without groups much worse */
+const bondOf=g=>g>=5000?.5:g>1000?.68:Math.max(.72,1-.9*Math.min(...[50,150,500].map(x=>Math.abs(Math.log10(g/x)))));
+const newHu=S=>({r:rng(S.seed^0x6b43a9b5),w:S.w,pu:.8,be:.6,lo:0,tr:.8,ru:0,rt:'',rn:0,rs:0,env:0,hab:0,lv:S.level,cc:.75,hard:0,g18:0,h18:0,sp:0,nw:0,dr:0,br:0,ex:0,norm:0,nf:0,nb:0,c:0,g:0,out:1,cr:1,jo:1,sl:0,tn:0,lz:1,why:{},tl:[],log:[]});
+function human(S){const R=S.rules;if(!HBK.some(k=>R[k])){if(S.hu){S.hu=null;for(const p of S.people)p.uM=p.uD=p.uL=0,p.uZ=1}return}
+ const first=!S.hu,H=S.hu||(S.hu=newHu(S)),r=H.r,v=(k,q)=>R[k]?R[q]:0,P=v('hP','v_p'),T=S.rules.hT?R.v_t:0,Q=v('hS','v_s'),C=v('hC','v_c'),B=v('hB','v_b'),Z=v('hR','v_r'),E=v('hE','v_e'),W=v('hN','v_n'),D=v('hD','v_d');
+ const say=t=>{H.log.unshift([S.w,t]);if(H.log.length>12)H.log.pop();S.news.push({cds:t})},bond=bondOf(R.v_g),N=S.people.length,top=atTop(S),V=S.rv?S.rv.ad:.4,ev=cl((S.ah?S.ah.env:0)+(S.gp?S.gp.env:0));
+ let n=0,pu=0,be=0,lo=0,cc=0,nc=0,bad=0,good=0,nw=0,fd=0,fs=0,st=0,bonN=0;
+ for(const p of S.people){if(p.pu===undefined){p.pr=(r()-.5)*.5;p.fd=first&&S.w<260?1:0;p.jw=p.fd||p.age<1?-1:S.w;p.pu=cl((p.fd?.8:p.age<18?.6:.62)+p.pr*.6);p.be=p.fd?.7:p.age<18?.7:.25;p.cc=cl(.76+(r()-.5)*.4)}
+  if(p.age>=18){bonN+=p.bon.length?1:0;n++}}
+ const x=bonN/Math.max(1,n);H.env+=(cl(R.bonus*2.4*x*(1-x)*2+R.skill*.8+ev*.6+.3*Math.max(0,1-S.suf))*(Q>0?1:0)-H.env)*.08;
+ if(S.level>H.lv)H.hab=1;H.lv=S.level;H.hab=Math.max(0,H.hab-1/52); /* joy about a new level lasts about four years */
+ const newS=H.nw,spw=W*H.sp;H.nf+=((H.norm<0?1:0)-H.nf)*.1;
+ for(const p of S.people){const a=p.age;
+  if(a<18){if(C){const q=.05+1.1*p.pr+.16*((S.map.has(p.mum)?1:0)+(S.map.has(p.dad)?1:0)||.9)+.22*Math.min(1,((S.map.get(p.mum)||p).mind+(S.map.get(p.dad)||p).mind)/1.3)+.2*S.school+.12*(B?p.be:.65)-.5*(1-S.suf)+(S.stock.care>.5?0:-.12);p.cc=cl(p.cc+(cl(q)-p.cc)*.011);cc+=p.cc;nc++}
+   if(B)p.be=cl(p.be+(.45+.5*bond-p.be)*.04);p.uM=p.uL=0;p.uD=B?.12*B*(p.be-.72):0;p.uZ=1;continue}
+  if(p.c18===undefined){p.c18=1;if(a<18.4&&p.jw!==S.w){if(C){const d=C*(p.cc-.72);p.mt=cl(p.mt+.55*d);p.hon=cl(p.hon+.4*d);p.sk*=1+.2*d;H.g18++;if(p.cc<.5)H.h18++}
+    if(P){const m=S.map.get(p.mum),f=S.map.get(p.dad),fam=m||f?((m?m.pu:f.pu)+(f?f.pu:m.pu))/2:H.pu;p.pu=cl(.6*fam+.4*H.pu-.05*P+.08*(S.school-.6)+(r()-.5)*.5)}}}
+  const kin=p.par||p.kids.some(i=>S.map.has(i))?1:0,nyr=p.jw>=0?(S.w-p.jw)/52:99,isN=nyr<12;
+  /* belonging: slowly grows with the size of the groups people live in, family and an open mind */
+  if(B){const t=cl(bond*(.38+.34*p.soc+.18*kin+.1*S.cul)+.02-(isN?.12*spw:0));p.be=cl(p.be+(t-p.be)*.035);be+=p.be}
+  const lone=B&&p.be<.4;if(lone)lo++;
+  if(P){const t=.36+.16*S.cul+.12*S.school+.1*V+.14*((B?p.be:.65)-.65)+(p.proj||p.seat?.1:0)+(R.pPan?.03:0)-.07*P-(top?.03*P:0)-P*(.2*D*H.dr+.12*H.env*Q+.14*ev+.1*(1-H.tr)*(Z?1:0))*.6+(H.norm<0?-.08:H.norm>0?.04:0)+p.pr*.7;p.pu=cl(p.pu+(cl(t)-p.pu)*.0065*(H.norm<0?1.8:1));pu+=p.pu}
+  const off=p.gn||p.up||p.lazy||(P&&p.pu<.3);if(off)bad++;else if(p.mot>.6&&(!P||p.pu>.6))good++;
+  if(p.fd||p.jw<0){fd++;if(p.seat)fs++}else if(isN)nw++;if(p.seat)st++;
+  const poor=Q&&!p.bon.length?H.env*Q*(.5+p.amb):0,sk=p.occ>=0&&OCC[p.occ].t>=4||p.tal>2.2,rec=(p.bon.length||p.seat||p.gift?.75:0)+(R.bonus>0?.2:R.skill>0?.15:0),w={p:P?Math.max(0,.45-p.pu)*7*P:0,s:poor*1.2,b:lone?1.5*B:0,r:Z?H.ru*3*Z:0,e:E&&sk?Math.max(0,1-rec)*1.4*E:0,n:isN?spw*3:0};
+  let m='p',s=0;for(const k in w){s+=w[k];if(w[k]>w[m])m=k}p.uL=s;p.uW=s>.8?m:'';
+  p.uM=(P?.22*P*(p.pu-.6):0)-poor*.09-(H.norm<0?.05:H.norm>0?-.015:0)+(Z?.08*Z*(H.tr-.75):0)-(isN?.05*spw:0);
+  p.uD=(B?.3*B*(p.be-.62):0)-poor*.1+(Q?.03*Q*(H.hab-.25):0)-(Z?.08*Z*H.ru:0);
+  p.uZ=B?(p.be<.4?1+.24*B:1/(1+.05*B)):1}
+ if(!P)pu=.62*n;if(!B)be=.62*n;const A=Math.max(1,n);H.pu=pu/A;H.be=be/A;H.lo=lo/A;H.cc=nc?cc/nc:H.cc;H.nw=nw/A;H.c=bad/A;H.g=good/A;
+ /* tipping point: three checks in a row, then the habit of the larger side becomes normal */
+ if(T){const up=H.c>=T&&H.c>H.g*.8?-1:H.g>=T&&H.c<T?1:0;if(up!==H.nx){H.nx=up;H.nk=0}else H.nk++;if(H.nk>=3&&up!==H.norm){const o=H.norm;H.norm=up;if(up<0){H.nb++;say('More than '+Math.round(T*100)+'% stopped living by the rules. Others now follow them.')}else if(o<0)say('The committed people turned the mood. Most live by the rules again.')}}else H.norm=0;
+ /* newcomers: tension grows when many arrive or the council belongs to old families, and mixing lowers it */
+ if(W){const q=st?fs/st:0,own=fd/A,t=cl(3.2*H.nw*(1-H.nw)*(.45+.55*Math.max(0,q-own+.35))*(B?1.45-.7*H.be:1)*(R.pPan?.8:1)*(R.visit?.9:1));H.sp+=(t-H.sp)*.05}else H.sp=0;
+ /* the aim drifts, elections and people drawn by lot pull it back */
+ if(D){H.dr=cl(H.dr+(1-H.dr)*.0045*D*(1+H.env)-H.dr*(.004+(R.pPan?.007:0)+(R.pRec?.004:0)+(R.pYou?.003:0)+(R.pAI?.003:0)));if(H.dr>.6&&!H.dd){H.dd=1;say('The council looks more after itself than after the aim of the city.')}else if(H.dr<.4)H.dd=0}else H.dr=0;
+ /* rumours: they spread from person to person. Open records and information centres stop them sooner */
+ if(Z){const open=(R.pRec?.05:0)+(R.pAI?.08:0)+(R.pPan?.05:0)+(R.info?.08:0)+(R.air?.02:0);if(H.ru<=0){H.tr+=((.86-.25*D*H.dr-.2*ev)-H.tr)*.04;if(S.w>(H.ry||0)&&r()<.012*Z*(1.6-H.tr)*(1+S.net.hos)){H.ru=.02;H.rn++;H.rx=0;H.rt=RUM[Math.floor(r()*RUM.length)]}}
+  else{const k=(.95+.25*Z)*(1.35-.5*H.tr),was=H.ru;H.ru=cl(H.ru+H.ru*(1-H.ru)*k-H.ru*(.35+open*2+H.rx*.07));H.rx++;H.tr=cl(H.tr-.06*Math.sqrt(Z)*H.ru*H.tr);H.rs+=H.ru;if(was<.2&&H.ru>=.2)say('A false story goes round: '+H.rt+'.');if(H.ru<.01){H.ru=0;H.ry=S.w+78;if(H.big)say('The false story has died out.');H.big=0}else if(H.ru>=.2)H.big=1}}else{H.ru=0;H.tr=.8}
+ H.br=E?H.br*.985:0;
+ H.out=(1-.1*Math.min(1,D*H.dr))*(1-.45*H.br);H.cr=1+.35*Q*H.env+(H.norm<0?.4:0)+(C?.8*C*Math.max(0,.62-H.cc):0)+(P?.6*P*Math.max(0,.5-H.pu):0);
+ H.jo=cl(1-(Z?.5*Z*H.ru+.4*Math.max(0,.6-H.tr):0)-.5*W*H.sp*.6-(P?.6*Math.max(0,.55-H.pu):0)-(H.norm<0?.25:0),.1,1);
+ H.sl=cl((Z?.6*Z*H.ru+.4*Math.max(0,.6-H.tr):0)+(D?.2*D*H.dr:0),0,.7);H.tn=(Z?.25*(.8-H.tr):0)+(P?.3*(.6-H.pu):0)+(D?.06*D*H.dr:0);H.lz=(H.norm<0?1.7:1)*(P?cl(1+1.5*P*(.6-H.pu),.7,2):1);
+ if(S.w%52===51||first||S.w-(H.tl.length?H.tl[H.tl.length-1][0]:-99)>=52)H.tl.push([S.w,H.pu*100,H.tr*100,H.be*100,H.c*100])}
+function step(S){if(S.people.length<12){S.w++;S.N=S.people.length;return}useFleet(S);if(!S.free&&S.w%4===3)human(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4===2){grab(S);young(S);panel(S)}if(!S.free&&S.cds.council.length)youth(S);if(!S.free&&S.w>0&&S.w%26===3)ruleVote(S);if(S.w%13===1||!S.kc)kcal(S);const KR=S.kc.avg/S.kc.need,SF=sfOf(S);const EV=cl((S.ah?S.ah.env:0)+(S.gp?S.gp.env:0));RETA=S.reta??(S.rules.phase?67:S.rules.age);RETG=Math.min(S.rules.age,RETA);KEEP=S.rules.keep;const R=S.rules,r=S.r,P=S.people;S.w++;S.N=P.length;
  const pull=.12*Math.min(R.bonus*3,1.6)*(atTop(S)?.5:1),G=R.local?250:S.N,anon=1+.35*Math.log10(Math.max(G,140)/140),free=(R.credits?.09:.3*(1-R.auto*(.3+.6*S.ai)*.75))*anon,idea=Math.pow(140/S.N,.8);
  const ds=Array(8).fill(0),dn=Array(8).fill(0),ill=1-Math.min(.45,.07*(S.level-1)),cs=S.stock.care>1?1:1.5;let el=0,ok1=0,sk=0,pup=0,stu=0,ret=0,tiny=0;
  S.medY=1.2*S.fit1+cl((S.level-1)*.4+Math.log(S.tech.care)*6,0,7)-(S.stock.care<.5?2:0);
  const Z=()=>Object.fromEntries(SEC.map(s=>[s,0]));const TE={};for(const s of SEC)TE[s]=eff1(S,s);let hol=0,lv=0,hoff=Z(),cap=Z(),cnt=Z(),sum=0,n=0;
  if(S.shock>0)S.shock--;else if(r()<.004*(S.wf||1)*(S.lf?S.lf.dry:1)){S.shock=10+Math.floor(r()*14);S.news.push({shock:true})}
- let xhn=0;for(const p of P){const old=p.age;p.age+=1/52;
+ let xhn=0;const ppA=p=>{const old=p.age;p.age+=1/52;
   if(p.sick>0)p.sick--;else if(r()<(.0012+(p.age>60?.002:0))*ill*(1-.12*S.fit1))p.sick=Math.round((3+r()*14)*cs);
   if(p.age<3)tiny++;else if(p.age<18)pup++;
   if(old<18&&p.age>=18){const m=S.map.get(p.mum),d=S.map.get(p.dad);p.sk*=.85+.15*S.school;p.study=r()<.45?1:0;p.lazy=r()<.13+((m&&m.lazy)||(d&&d.lazy)?.12:0)-.05*(S.school-.6);p.job=pick(r);p.since=S.w;p.sk*=1+.18*S.lq;if(!S.free)choose(S,p)}
@@ -562,15 +614,15 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
   if(old<24&&p.age>=24&&!p.par)p.home=Math.floor(r()*216);
   if(p.age>=67){el++;p.own=p.age<76+p.fr+S.medY+S.ai*5;if(p.own)ok1++}else if(p.sick>0)sk++;
   if(!p.rt&&p.age>=RA(p)){p.rt=1;if(!S.free&&p.age<74&&S.w>30&&HARD.has(p.occ)){S.hretN=(S.hretN||0)*.9+1;S.hretA=(S.hretA||0)*.9+p.age}}
-  if(!able(p))continue;const aw=S.free?0:away(S,p);if(aw===1)hol++;else if(aw)lv++;const ho=S.free||p.lazy?0:toil(S,p);hoff[p.job]+=ho;const xq=aw?0:xhOf(S,p);if(xq){xhn++;p.xy=(p.xy||0)+xq/xhMax(S)/52;p.burn=cl(p.burn+.003*xq/5)}
-  if(p.lazy){if(r()<.0016*(R.help?R.a_help:1)*S.de[dist(p)]/.62)p.lazy=false}else if(r()<R.a_idle/1.5*.00028*(R.credits?1:1.5)*(R.half?1:R.a_half)*(1+p.burn))p.lazy=true;
+  if(!able(p))return;const aw=S.free?0:away(S,p);if(aw===1)hol++;else if(aw)lv++;const ho=S.free||p.lazy?0:toil(S,p);hoff[p.job]+=ho;const xq=aw?0:xhOf(S,p);if(xq){xhn++;p.xy=(p.xy||0)+xq/xhMax(S)/52;p.burn=cl(p.burn+.003*xq/5)}
+  if(p.lazy){if(r()<.0016*(R.help?R.a_help:1)*S.de[dist(p)]/.62)p.lazy=false}else if(r()<R.a_idle/1.5*.00028*(R.credits?1:1.5)*(R.half?1:R.a_half)*(1+p.burn)*(S.hu?S.hu.lz:1))p.lazy=true;
   const over=cl((HY(S)-.85)*4);p.burn=cl(p.burn+(over*.014+(r()<.002?.7:0))-.012);
-  const dr=p.lazy?p.drive*.35:p.drive,t=dr+pull*p.amb*(p.lazy?.3:p.wins&&R.years===EVER?.6:1)-free*(1-p.drive)-p.burn*.35-(1-S.suf)*.12-(p.up?0:.2*EV)-(p.gn?.12:0)-(R.lvF?0:.05);
+  const dr=p.lazy?p.drive*.35:p.drive,t=dr+pull*p.amb*(p.lazy?.3:p.wins&&R.years===EVER?.6:1)-free*(1-p.drive)-p.burn*.35-(1-S.suf)*.12-(p.up?0:.2*EV)-(p.gn?.12:0)+(p.uM||0)-(R.lvF?0:.05);
   p.mot=cl(p.mot+(.85*t+.15*S.de[dist(p)]-S.op[dist(p)]-p.mot)*.06+(r()-.5)*.03);
   if(p.flag&&p.mot>.35)p.mot-=.004;
   sum+=p.mot;n++;{const d=dist(p);ds[d]+=p.mot;dn[d]++}cnt[p.job]++;
-  if(!aw)cap[p.job]+=(1-ho)*(R.pEx&&S.w-p.since>520?.9:1)*(1-.5*(S.bd?S.bd.l:0))*(1+xq/Math.max(1,HY(S)*35))*p.mot*(p.proj?.6:1)*TE[p.job]*p.sk*(.8+.2*S.fit[p.job]);
-  p.low=p.mot<.3&&!p.lazy?p.low+1:0}
+  if(!aw)cap[p.job]+=(1-ho)*(R.pEx&&S.w-p.since>520?.9:1)*(1-.5*(S.bd?S.bd.l:0))*(1+xq/Math.max(1,HY(S)*35))*p.mot*(p.proj?.6:1)*(S.hu?S.hu.out:1)*TE[p.job]*p.sk*(.8+.2*S.fit[p.job]);
+  p.low=p.mot<.3&&!p.lazy?p.low+1:0};for(const p of P)ppA(p);
  S.xhn=xhn;S.holN=hol;S.lvN=lv;S.eff=n?sum/n:0;S.de=ds.map((x,d)=>dn[d]?x/dn[d]:S.eff);S.ind=el?ok1/el:1;S.old=el/P.length;S.pup=pup;S.stu=stu;S.ret=ret;S.tiny=tiny;
  S.cw=.02+(.12*ok1+.42*(el-ok1)+.35*sk+.1*tiny)/P.length;S.tw=.002+(.06*pup+.04*stu+.06*ret)/P.length;
  /* trade: buy only what the city cannot make, sell only after home needs are met */
@@ -613,10 +665,10 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
   if(S['h_'+a]>S['h_'+b]*(S.free?1.15:1.22)){const c=P.filter(p=>p.job===b&&able(p)&&!p.proj&&(S.free||p.occ>=0));if(c.length>3){for(let m=S.free?Math.ceil(S.N/140):Math.ceil(Math.min(S.N/200,cnt[a]*.05+1));m--;){let p=c[Math.floor(r()*c.length)];if(S.free){p.job=a;p.since=S.w;continue}for(let t=0;t<6&&(OCC[p.occ].t>2&&S.have[p.occ]<S.nd[p.occ]*1.1||p.learn>0);t++)p=c[Math.floor(r()*c.length)];const o=short1(S,BYS[a].filter(o=>o.t<4));if(o.i===p.occ||p.learn>0)continue;p.learn=o.t<2?4:26;setOcc(S,p,o);p.goal=o.i;S.gap[o.i]--}}}}
  const tfr=R.kids+(R.wish?.5*cl((S.comf-.55)/.3):0)+(R.info?.1*cl((S.comf-.55)/.3):0),born=[];S.tfr=tfr;let cf=0,dead=0,nk=0,nm=0,low1=0,ncount=0;const why={};
  const single=S.w%2===0?P.filter(p=>p.sex===0&&!p.par&&p.age>=20&&p.age<70):null;
- for(const p of P){
+ const ppB=p=>{
   /* deaths: rates set to match EU life expectancy, improving with medicine */
   const a=p.age,hz=(p.age<1?.0033:.0002)+(p.sex?1.25e-5:2.1e-5)*Math.exp(.1*(a-(a>40?S.medY:0)+lat(S,p)));
-  if(p.epid||r()<hz/52){p.gone=true;dead++;S.d++;S.dAge+=(a-S.dAge)*.02;const q=S.map.get(p.par);if(q)q.par=0;S.map.delete(p.id);note(S,'death',full(p)+', '+Math.floor(a)+', '+(p.epid?p.epid===1?'the epidemic':p.epid:CAUSE(p,r)));if(p.flag){const f=S.flags.find(x=>x.id===p.flag);if(f)f.done=p.name+' has died.'}continue}
+  if(p.epid||r()<hz*(p.uZ||1)/52){p.gone=true;dead++;S.d++;S.dAge+=(a-S.dAge)*.02;const q=S.map.get(p.par);if(q)q.par=0;S.map.delete(p.id);note(S,'death',full(p)+', '+Math.floor(a)+', '+(p.epid?p.epid===1?'the epidemic':p.epid:CAUSE(p,r)));if(p.flag){const f=S.flags.find(x=>x.id===p.flag);if(f)f.done=p.name+' has died.'}return}
   /* couples and births */
   if(p.sex===1&&single&&!p.par&&a>=20&&a<65&&r()<(a<45?.0085:.002)){let best=null;for(let t=0;t<10&&single.length;t++){const m=single[Math.floor(r()*single.length)];if(!m.par&&!m.gone&&Math.abs(m.age-a-2)<7&&m.mum!==p.mum&&m.id!==p.dad){best=m;break}}
    if(best){best.par=p.id;p.par=best.id;best.home=p.home=r()<.5?p.home:best.home;note(S,'pair',full(p)+' and '+full(best))}}
@@ -629,13 +681,13 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
   /* mental health: company, purpose, leisure, rest and nature, plus support from counsellors */
   if(S.w%4===0){const kin=p.par||a<24&&(S.map.has(p.mum)||S.map.has(p.dad))?1:p.kids.some(i=>S.map.has(i))?.75:.3+.55*p.soc,fun=cl(.42+.05*(S.level-1)+.2*S.cul+(S.rules.wild?.12:0)+(S.rules.games?S.net.c.length?.05:.025:0)+.15*(p.ex-.75)),free1=ok?cl(1.2-HY(S)):1,hob=.25+.45*fun*free1+.3*p.soc;
    p.mean=cl(a<18||p.study||p.learn>0?.9:Math.max(hob,maker(p)?.55+.35*S.cul:0,p.proj?1:0,ok&&!p.lazy?.4+.6*Math.min(1,S.hours/.35)*p.mot/.62:0,p.kids.length&&a<60&&S.map.has(p.kids[p.kids.length-1])?.75:0));
-   const goal=.25*kin+.2*p.mean+.15*fun+.15*(1-p.burn)+.6*p.mt-(1-S.suf)*.3-(p.sick>0?.12:0)-.385;p.mind+=(goal-p.mind)*.12+(r()-.5)*.1;if(p.mind<.42&&S.stock.care>1)p.mind+=.012;p.mind=cl(p.mind);if(ok&&p.mind<.42)p.mot-=.012;
+   const goal=.25*kin+.2*p.mean+.15*fun+.15*(1-p.burn)+.6*p.mt-(1-S.suf)*.3-(p.sick>0?.12:0)-.385+(p.uD||0);p.mind+=(goal-p.mind)*.12+(r()-.5)*.1;if(p.mind<.42&&S.stock.care>1)p.mind+=.012;p.mind=cl(p.mind);if(ok&&p.mind<.42)p.mot-=.012;
    nk+=kin;nm+=p.mean;if(p.mind<.42)low1++;ncount++}
   /* comfort: needs, health, time, company, home */
   if(S.w%4===0){const h=p.sick>0?.2:a>=67&&!p.own?.5+.2*S.ai:1,t=ok?cl(1.25-HY(S)*.9-p.burn*.5):1,kin=p.par||a<24&&(S.map.has(p.mum)||S.map.has(p.dad))?1:p.kids.some(i=>S.map.has(i))?.75:.3+.55*p.soc,mi=cl(p.mind*1.6),ho=cl(.5+.07*(S.level-1)+.1*bn+(p.hq===undefined?0:p.hq?.04:-.1)+.1*cl(SF-1,-.6,1))*(S.stock.fix<1||S.stock.homes<1?.8:1);
    p.comf=.65*(.2*S.suf+.2*h+.15*t+.15*kin+.15*ho+.15*mi)+.35*Math.min(S.suf,h,t,kin,ho,mi)-(p.up?0:.08*EV);p.why=EV>.4&&!p.up&&p.comf<.66?'Others live better':S.suf<.93?'Not enough of the basics':h<.75?'Illness or frailty':p.mind<.42?'Low mood or stress':kin<.5?'Living alone':t<.6?'Too much work':'Home needs improving'}
   if(p.comf>=.66)cf++;else why[p.why]=(why[p.why]||0)+1;
-  if(!ok){if(p.sick>0&&p.proj)continue;if(p.age<18||p.age>=RA(p)||p.learn>0)p.proj=null;continue}
+  if(!ok){if(p.sick>0&&p.proj)return;if(p.age<18||p.age>=RA(p)||p.learn>0)p.proj=null;return}
   /* breakthroughs */
   if(!p.proj){const c=.00042*(1+.3*S.lq+.5*S.ai*R.inv)*p.tal*p.sk*p.mot*(1+spare*1.1)*(1+(R.bonus>0?p.amb*(atTop(S)?.25:.5):0))*(1+R.bonus*bn*.5);
    if(r()<c){const L=IDEAS[p.job];p.proj={i:L[Math.floor(r()*L.length)],s:p.job,g:0,len:30+r()*50}}}
@@ -652,11 +704,11 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
     else if(R.credits&&x<.002)r()<.3?flag(S,p,'fake','A recording mistake. The hours were entered twice.','mistake'):flag(S,p,'fake','Claimed hours that were never worked, to keep the balance from fading.','cheat');
     else if(x>1-(R.credits?.0008:.0024)-(low?.004:0))low?flag(S,p,'hoard','Afraid of a shortage, so stored food at home.','worry'):flag(S,p,'hoard','Kept extra goods at home because nobody was counting.','cheat')}
    if(S.w-p.since>416&&r()<.0006*Math.min(1,420/S.N)){const u=r()<.6;flag(S,p,'mono',u?'Nobody else has been trained to do it.':'Likes being the one everyone depends on, and won\'t teach others.',u?'alone':'cheat')}}
- }
+ };for(const p of P)ppB(p);
  if(S.w%4===0){S.comf=cf/Math.max(1,P.length-dead);S.why=why;const q=Math.max(1,ncount),st=s=>cl(S.stock[s]/1.2);S.low=low1/q;S.need={food:cl(S.suf*Math.min(1,.7+S.stock.food/8)),water:st('water'),home:cl(.6+.05*(S.level-1)+.06*(S.mod||0))*(S.stock.homes<1?.8:1)+.0,power:cl(S.batt/.25*.4+.6),clean:st('water'),health:cl(st('care')*(.7+.3*S.sup)),mind:1-S.low,safe:cl((1-.04*Math.max(0,S.em.min-3))*(1-S.broken.length/S.N*4)*(1-Math.min(.3,S.cr.ly/S.N*60))),school:S.school,kin:nk/q,mean:nm/q,fun:cl(.42+.05*(S.level-1)+.2*S.cul+(S.rules.wild?.12:0)+(S.rules.games?S.net.c.length?.05:.025:0)),move:cl(st('fix')*.95+.05*S.ai),fair:cl(1-(S.wait||0)/S.N*20)}}
  if(dead)S.people=P.filter(p=>!p.gone);for(const c of born){S.people.push(c);S.map.set(c.id,c)}
  /* serious crime: rates start from EU recorded crime and move with hardship, inequality and mental health */
- {const hard=1+4*(1-S.suf)+1.5*Math.max(0,S.low-.12)+1.2*Math.max(0,.9-S.comf)-(S.level>1?.04*Math.min(8,S.level-1):0)-.12*(S.school-.6),rate=S.N*.00114/52*Math.max(.35,hard*.72);let c=Math.floor(rate)+(r()<rate%1?1:0);
+ {const hard=1+4*(1-S.suf)+1.5*Math.max(0,S.low-.12)+1.2*Math.max(0,.9-S.comf)-(S.level>1?.04*Math.min(8,S.level-1):0)-.12*(S.school-.6),rate=S.N*.00114/52*Math.max(.35,hard*.72)*(S.hu?S.hu.cr:1);let c=Math.floor(rate)+(r()<rate%1?1:0);
   while(c-->0){let who=null;for(let t=0;t<60;t++){const p=S.people[Math.floor(r()*S.people.length)];if(p.age<18||p.age>70||p.gone)continue;if(r()<(p.hon<.15?1:p.hon<.3?.12:.01)*(p.sex?.18:1)*(p.felon?p.rob?3:6:1)*(p.mind<.42?1:.6)){who=p;break}}if(!who)continue;
    S.cr.n++;S.cr.y++;const x=r(),t=x<.5?'robbery':x<(R.noW?.99:.94)?'sexual violence':'a killing',innocent=r()<.1;let ac=who;if(innocent)for(let q=0;q<40;q++){const p=S.people[Math.floor(r()*S.people.length)];if(p.age>=18&&p.age<70&&p!==who&&!p.gone){ac=p;break}}
    const sd=.2-.08*S.ai,g=()=>(r()+r()+r()+r()-2)*1.73,ai=(innocent?.35:.78)+g()*sd,co=(innocent?.3:.8)+g()*.18,aiY=ai>.6,coY=co>.5;if(!innocent)who.felon=1;if(aiY&&innocent)S.cr.aiWrong++;
@@ -677,14 +729,14 @@ function step(S){useFleet(S);if(!S.free&&S.w%4===1)getAhead(S);if(!S.free&&S.w%4
   if(S.epi<=0&&r()<.0011){S.epi=.002;S.imm=0;S.em.epi++;after(S,'Epidemic');S.news.push({world:'An epidemic has reached the city. '+(R.alarm?'Tests, masks and vaccines go out at once.':'It took weeks to notice.')})}
   if(S.epi>0){const s=Math.max(0,1-S.imm-S.epi),R0=R.alarm?1.55:2.3,nw=S.epi*.6*R0*s;S.epi=S.epi*.4+nw-S.epi*0;S.imm+=nw*.9+(R.alarm?.03:.008);const k=Math.round(nw*S.N);S.em.sick+=k;for(let i=0;i<k*.35;i++){const p=S.people[Math.floor(r()*S.people.length)];if(p.sick<=0)p.sick=2;if(p.age>70&&r()<(R.alarm?.012:.03))p.age=Math.max(p.age,p.age);if(p.age>70&&r()<(R.alarm?.012:.03)*(S.stock.care>1?1:1.6))p.epid=1}if(S.epi<.0004||S.imm>.98){S.epi=0}}}
  /* newcomers: families join while there is room, the rest wait for the next city */
- wave(S);if(R.join&&S.w%4===0){const ask=S.N*.0018*R.a_ask/9*(R.lvF?1:.5)*cl((S.comf-.5)/.4)*(1+.1*(S.level-1)),room=S.base-S.people.length-S.wvN;const no=ask*.08;S.refused+=no;let n=Math.max(0,Math.min(ask-no,room));n=Math.floor(n)+(r()<n%1?1:0);S.queue+=Math.max(0,ask-no-n);const add=(a,sx,k)=>{const p=person(S,a,k);p.sex=sx;p.name=(sx?NF:NM)[Math.floor(r()*(sx?NF:NM).length)];S.people.push(p);S.map.set(p.id,p);S.j++;S.jt++;return p};
+ wave(S);if(R.join&&S.w%4===0){const ask=S.N*.0018*R.a_ask/9*(S.hu?S.hu.jo:1)*(R.lvF?1:.5)*cl((S.comf-.5)/.4)*(1+.1*(S.level-1)),room=S.base-S.people.length-S.wvN;const no=ask*.08;S.refused+=no;let n=Math.max(0,Math.min(ask-no,room));n=Math.floor(n)+(r()<n%1?1:0);S.queue+=Math.max(0,ask-no-n);const add=(a,sx,k)=>{const p=person(S,a,k);p.sex=sx;p.name=(sx?NF:NM)[Math.floor(r()*(sx?NF:NM).length)];S.people.push(p);S.map.set(p.id,p);S.j++;S.jt++;return p};
   while(n>0){const a=add(22+r()*22,r()<.5?1:0);n--;if(a.age<67)a.learn=8;if(!S.free){const o=short1(S,OCC);setOcc(S,a,o);a.goal=o.i;S.gap[o.i]--;before(S,a)}if(n>0&&r()<.6){const b=add(cl(a.age-3+r()*6,20,50),1-a.sex,a);b.sur=SUR[Math.floor(r()*SUR.length)];b.learn=8;if(!S.free){const o=short1(S,OCC);setOcc(S,b,o);b.goal=o.i;S.gap[o.i]--;before(S,b)}a.par=b.id;b.par=a.id;n--;const w=a.sex?a:b,f=a.sex?b:a;for(let k=0;k<3&&n>0&&w.age>24&&r()<.42;k++){const c=add(r()*Math.min(16,w.age-22),r()<.5?1:0,f);c.mum=w.id;c.dad=f.id;w.kids.push(c.id);f.kids.push(c.id);n--}}note(S,'join',full(a)+(a.par?' and '+full(S.map.get(a.par)):'')+(a.kids.length?', with '+a.kids.length+(a.kids.length>1?' children':' child'):''))}}
  if(!S.free&&S.x&&S.w%4===2)spend(S);if(!S.free&&S.x&&S.w%13===7)housing(S);if(!S.free){threats(S);if(S.w%4===0)leave(S);if(S.w%13===0){life(S);hardLife(S);network(S)}}
  if(S.w%13===0)S.pop.push([S.w,S.people.length]);
  if(S.w%13===0&&!S.free)homeUp(S);if(S.w%26===0&&S.w>156&&!S.free)games(S);if(S.net.h0&&S.w<230)S.net.hx=Math.min(S.net.hcap,S.net.h0*S.people.length/S.base);if(S.w%52===0){if(!S.free)review(S);if(!S.free)retire(S);if(!S.free){(S.rbl=S.rbl||[]).push([S.w,robots(S),ONE(S)]);books(S);hardYear(S);owed(S);if(S.x){credYear(S);S.x.visL=S.x.visY;S.x.visY=0;S.hs.mvY=S.hs.mv;S.hs.mv=0}}{let a=0,n=0;for(const p of S.people)if(able(p)){n++;if(p.occ>=0)a+=hardW(S,p.occ)*(S['h_'+p.job]||0)*35}(S.hl=S.hl||[]).push([S.w,n?a/n:0])}S.yl.push({j:S.j,b:S.b,d:S.d,f:S.repY,x:S.xy,i:S.iy,pw:S.pw||0});S.xy=S.iy=S.pw=0;S.il.push([S.w,S.indep]);S.b=S.d=S.repY=S.j=0;S.net.leftL=S.net.leftY;S.net.leftY=0;S.net.patL=S.net.patY;S.net.patY=0;S.cr.ly=S.cr.y;S.cr.y=0;S.em.ly=S.em.y;S.em.y=0}
  if(S.pipe.length){for(const x of S.pipe)if(x.at<=S.w)apply(S,x);S.pipe=S.pipe.filter(x=>x.at>S.w)}
- if(!S.free&&S.w%4===0){plan(S);taste(S);shift(S)}if(S.w%52===0&&!S.free)(S.xl=S.xl||[]).push([S.w/52,Math.round(homeN(S)),Math.round(netPop(S)),1+S.net.c.length+(S.net.ac||0),S.net.t.filter(t=>t.on).length+(S.net.at||0),S.level,S.comf,S.hours*35,S.indep,Math.round(S.cash),S.yl[S.yl.length-1].b,S.yl[S.yl.length-1].d,S.net.left,S.ah?S.ah.sh:0,S.gp?S.gp.g:0,S.yg?S.yg.sh:0]);if(S.w%26===0)S.tl.push([S.w,meanT(S)]);
- decide(S);
+ if(!S.free&&S.w%4===0){plan(S);taste(S);shift(S)}if(S.w%52===0&&!S.free)(S.xl=S.xl||[]).push([S.w/52,Math.round(homeN(S)),Math.round(netPop(S)),1+S.net.c.length+(S.net.ac||0),S.net.t.filter(t=>t.on).length+(S.net.at||0),S.level,S.comf,S.hours*35,S.indep,Math.round(S.cash),S.yl[S.yl.length-1].b,S.yl[S.yl.length-1].d,S.net.left,S.ah?S.ah.sh:0,S.gp?S.gp.g:0,S.yg?S.yg.sh:0,S.hu?S.hu.pu:'',S.hu?S.hu.tr:'',S.hu?S.hu.be:'',S.hu?S.hu.lo:'']);if(S.w%26===0)S.tl.push([S.w,meanT(S)]);
+ if(S.people.length>=60&&!(S.hu&&S.hu.sl>.02&&S.hu.r()<S.hu.sl))decide(S);
  /* councils: each can settle one ordinary case every three weeks */
  if(S.w%3===0&&S.N>500){let q=R.local?Math.ceil(S.N/250):1;for(let i=S.flags.length-1;i>=0&&q;i--){const f=S.flags[i];if(f.done||f.esc||S.w-f.w<3)continue;settle(S,f,soft(f.cause)?'help':'council');S.handled++;q--}}
  if(S.w%4===0){S.op=Array(8).fill(0);let k=0;for(const f of S.flags)if(!f.done){S.op[f.d]+=2.4/S.N;k++}S.op=S.op.map(x=>Math.min(x,.12));S.wait=k;if(S.flags.length>300)S.flags=S.flags.filter((f,i)=>!f.done||(f.esc&&i<200))}}
