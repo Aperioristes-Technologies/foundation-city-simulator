@@ -1,5 +1,5 @@
 /*
-Foundation city simulator. Copyright (C) 2026 Aleksejs Gruntmanis and Romuald Gruntmanis.
+Foundation Timeline Simulator. Copyright (C) 2026 Aleksejs Gruntmanis and Romuald Gruntmanis.
 This program is free software: you can redistribute it and/or modify it under the terms of the
 GNU Affero General Public License, version 3, as published by the Free Software Foundation.
 It comes without any warranty. See the file LICENSE or https://www.gnu.org/licenses/agpl-3.0.html

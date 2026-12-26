@@ -1,4 +1,4 @@
-# Foundation, a city simulator
+# Foundation Timeline Simulator
 
 A browser simulator of a moneyless city for 20,000 people, and of how the idea could spread to other countries. It combines Peter Joseph's Integral, the city design of Jacque Fresco and a two-tier rule by the brothers Aleksejs and Romuald Gruntmanis. The code was written with Claude, an AI by Anthropic.
 
