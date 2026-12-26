@@ -136,3 +136,5 @@ const boot=d=>{if(d&&d.S&&d.S.reg&&d.S.nd0&&d.S.net&&d.S.fl&&d.S.x&&d.S.hs&&d.S.
 window.claude?.hot?.snapshot(()=>({S:{...S,r:undefined,r2:undefined,map:undefined,news:[]},pre,sp,N}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
+
+{const b=document.getElementById('thm'),h=document.documentElement,u=()=>{const l=h.classList.contains('lt');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(l?'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>':'<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 1.500v3M12 19.500v3M1.500 12h3M19.500 12h3M4.600 4.600l2.100 2.100M17.300 17.300l2.100 2.100M4.600 19.400l2.100-2.100M17.300 6.700l2.100-2.100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')+'</svg><span>'+(l?'Dark mode':'Light mode')+'</span>'};u();b.onclick=()=>{const l=h.classList.toggle('lt');try{localStorage.setItem('fcs-theme',l?'light':'dark')}catch(_){}u();dispatchEvent(new Event('themechange'))}}
