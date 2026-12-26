@@ -1,4 +1,4 @@
-# Knowledge file: Foundation Timeline Simulator
+# Knowledge file: Foundation City Timeline Simulator
 
 Give this file to an AI such as Claude, together with `index.html` or `model.js`, and it can go on from here.
 
@@ -95,7 +95,7 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - Houses stand about 15 metres apart, on plots of about 690 square metres, for privacy. The rule `yard` holds the plot width (1, 1.6 or 2.2).
 - Footpaths and cycle roads lead to every wood and lake, so nobody walks through the fields.
 - The city map opens with everything in view, forests, lakes and camps included, in both shapes. `V.home` keeps that view until someone zooms or moves the map (`FULLV`).
-- Measure on the city map shows a grid in round steps, counted from the central dome, and a distance between two points that you drag or tap. `grid1`, `gridM`, `measT`. Until 26.12.2026 the project was called Foundation city simulator.
+- Measure on the city map shows a grid in round steps, counted from the central dome, and a distance between two points that you drag or tap. `grid1`, `gridM`, `measT`. Until 26.12.2026 the project was called Foundation City Timeline Simulator.
 - Since 26.12.2026 the water is open on both city maps: small streams and ponds between the houses, a stream round each house circle, brooks between the circles, wide channels in the fields. Functions `chC`, `chP`, `chCkm`, `chDraw`.
 - Lined water channels follow the borders between the fields, each with its own gate, fed from three sources. Beside four of the eight avenues there are natural fish ponds, beside the other four orchards.
 - Fruit trees in gardens, along paths and in orchards are counted as food: about 33,000 trees, 1,300 tonnes a year when grown, about 90% of the fruit 20,000 people need.
