@@ -2,13 +2,21 @@
 
 Give this file to an AI such as Claude, together with `index.html` or `model.js`, and it can go on from here.
 
+## Where things stand, 27.12.2026
+
+- Simulator: https://aperioristes-technologies.com/foundation. Project page: https://aperioristes-technologies.com/projects/foundation/. Code: https://github.com/Aperioristes-Technologies/foundation-city-simulator, licence AGPL-3.0.
+- The page starts with Peter Joseph's Integral. The three buttons are Integral, Living Standard Tiers and Both together.
+- **Careful in `model.js`:** `base0` alone still means both rules together, so that older setup codes keep their meaning. For Integral use `{...base0,...PRE.integral.r}`. For the tiers alone use `{...base0,credits:false}`. On the page, `RUS` holds the three rule sets and `ruOf(rules)` tells which one is on.
+- The newest results are in "The three rule sets compared" near the end of this file. Where an older section disagrees, the newer one counts.
+- On the page the calculation runs in its own loop, `calc`, apart from the pictures.
+
 ## The idea
 
 - One city for 20,000 people, called Foundation, then many. It combines Peter Joseph's Integral (credits, decision system, federation), Jacque Fresco's round city and automation, and the Living Standard Tiers, a rule by the brothers Aleksejs and Romuald Gruntmanis.
 - Living Standard Tiers (called two-tier rule in the older test rounds): everyone lives at the same level. A breakthrough or a life's work lifts a person one tier early, until the whole city is there. Nobody may take more than the written limit.
 - Three rule sets since 27.12.2026. Integral is the start value: quanta that fade, 15% more for skilled and hard jobs, no step up. Both together: quanta that fade, the same pay for every hour, and the tiers. Living Standard Tiers alone: the tiers without any quanta. What the older rounds call the two-tier rule is mostly today's "both together".
 - Living standards stop at level 2 until all of humanity is there. Then everyone votes on level 3 or a shared goal such as exploring space.
-- Credits are called quanta. Every hour of work earns the same, whatever the job. A normal week brings everyone the same number, and people who choose extra hours (up to five a week, at most a fifth on top) earn more. After about ten years of extra hours they can be put forward for level 2. One quantum stands for one hour of somebody's work in what you buy, and has 100 bits. Basics are free. Quanta fade by 30% a year and cannot be traded.
+- Credits are called quanta. With the Living Standard Tiers every hour of work earns the same, whatever the job. With Integral alone, skilled and hard jobs earn 15% more. A normal week brings everyone the same number, and people who choose extra hours (up to five a week, at most a fifth on top) earn more. After about ten years of extra hours they can be put forward for level 2. One quantum stands for one hour of somebody's work in what you buy, and has 100 bits. Basics are free. Quanta fade by 30% a year and cannot be traded.
 - Machines do the routine. Important questions go to people.
 
 ## How the model works
@@ -34,8 +42,8 @@ Main parts: `rehab1` (the rehabilitation centre), `grab` (a group that takes pow
 
 All results depend on the guesses in `ASSUMPTIONS.md`.
 
-- If nobody tries to get ahead, the Living Standard Tiers and Integral give the same result: all of humanity in year 160 (first city in Germany, open world, middle of 100 futures, 24.12.2026, after the fix of the world map described below).
-- If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. All of humanity then comes in year 162 against 175, and if many towns stay away from an unfair city, in year 164 against 194.
+- Older result, both rules together against Integral, without human behaviour (this point and the next). If nobody tries to get ahead, both give the same result: all of humanity in year 160 (first city in Germany, open world, middle of 100 futures, 24.12.2026, after the fix of the world map described below).
+- If some always want more, about 6% of adults do it with the written limit of the tiers and about 52% with Integral in year 25. All of humanity then comes in year 162 against 175, and if many towns stay away from an unfair city, in year 164 against 194.
 - More first cities help most. In a world as it is today: year 196 with one, year 159 with ten. With only new cities and no towns that switch: year 256 with one, year 207 with ten. In this world 92 to 94 of 100 futures with one first city get there, with ten all of them.
 - Recycled old cars and modernised old works change the middle year by about one year each. They cut what has to be bought outside much more than the time.
 - A group that takes power runs the city 49 of 100 years with elections only, 45 with recall only, 12 with citizen panels only, 1 with both. If it is noticed half as often, both together give 8 years.
@@ -80,7 +88,7 @@ All results depend on the guesses in `ASSUMPTIONS.md`.
 These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on the model should know them before changing something.
 
 - Quality of life: level 1 is comfortable for everyone from the start. Level 2 means more living space and a higher allowance. A person can reach it early through a contribution to society. Nobody goes higher until all of humanity is at level 2. Then everyone chooses together: level 3 or a shared goal such as space.
-- Quanta: every hour of work earns the same. Up to five extra hours a week, paid the same per hour. People who cannot work get the full amount, people who choose not to work get half. Hard jobs are rewarded with time: more holiday and earlier retirement.
+- Quanta: with our own rule every hour of work earns the same. Up to five extra hours a week, paid the same per hour. People who cannot work get the full amount, people who choose not to work get half. Hard jobs are rewarded with time: more holiday and earlier retirement.
 - New cities of people who agree to the terms come first. Existing towns may follow by vote. This can be switched off, because old hierarchies could come along.
 - A city starts with 5,000 to 100,000 people. Food, homes, health care, school and transport are free.
 - Decisions: every vote counts the same. 24 council members, 24 young members, a panel of 50 people by lot, recall at any time. Two independent AIs check each other. Important questions go to people.
@@ -96,7 +104,7 @@ These are the choices of Aleksejs and Romuald Gruntmanis. Anyone who works on th
 - Houses stand about 15 metres apart, on plots of about 690 square metres, for privacy. The rule `yard` holds the plot width (1, 1.6 or 2.2).
 - Footpaths and cycle roads lead to every wood and lake, so nobody walks through the fields.
 - The city map opens with everything in view, forests, lakes and camps included, in both shapes. `V.home` keeps that view until someone zooms or moves the map (`FULLV`).
-- Measure on the city map shows a grid in round steps, counted from the central dome, and a distance between two points that you drag or tap. `grid1`, `gridM`, `measT`. Until 26.12.2026 the project was called Foundation City Timeline Simulator.
+- Measure on the city map shows a grid in round steps, counted from the central dome, and a distance between two points that you drag or tap. `grid1`, `gridM`, `measT`. Until 26.12.2026 the name of the project had no "City" in it.
 - Since 26.12.2026 the water is open on both city maps: small streams and ponds between the houses, a stream round each house circle, brooks between the circles, wide channels in the fields. Functions `chC`, `chP`, `chCkm`, `chDraw`.
 - Since the evening of 26.12.2026: new runs start with house circles. The main tunnels and lines (goods, transport, water, electricity, heat, data, security) grow district by district: each new district brings its own piece of the outer ring and longer avenues beside it, and the ring closes when all eight sides are built. A second counter shows the total people of all cities once the first city has reached the size it was started for. Both maps show one shared run: same clock, buttons, counters and goals. On the world map the projection is shown at the point where as many people live this way as in the run, and "Look ahead quickly" plays the projection alone. Random timeline draws new settings, place and chances. Ultra fast uses all the computing time of the device. The city map has six ground colours to choose from under "Map background", deep sea is the start value in dark mode and green in light mode.
 - Lined water channels follow the borders between the fields, each with its own gate, fed from three sources. Beside four of the eight avenues there are natural fish ponds, beside the other four orchards.
@@ -159,7 +167,7 @@ Function `useOf` adds up what the city uses: about 10,000 kWh a person a year, a
 
 ## The three rule sets compared, 27.12.2026 (TESTS_4.csv)
 
-The same 1,000 random mixes were played with Integral, with both together and with the Living Standard Tiers alone. Same place, people, human behaviour, dangers and dice. City of 2,000 people for 40 years, and ten futures of the world map for each.
+The same 1,000 random mixes were played with Integral, with both together and with the Living Standard Tiers alone. Same place, people, human behaviour, dangers and dice. City of 2,000 people for 40 years, and ten futures of the world map for each. `mix` in the file is the run number in `TESTS_2.csv`, where the setup code of each mix is. The human behaviour settings came on top of that code.
 
 - Work well after 40 years: Integral 236, both together 401, tiers alone 234. Struggle: 27, 51, 30. Collapsed: 737, 548, 736. 169 mixes work with all three, 591 with none.
 - Pairs: 172 mixes work with both together but not with Integral alone, 7 the other way. 169 work with both together but not with the tiers alone, 2 the other way.
