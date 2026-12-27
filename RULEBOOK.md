@@ -2,6 +2,8 @@
 
 The rules of Foundation, the first city. Rules marked with (switch) can be turned off in the simulator. The vote limits can be changed from 0 to 100%, and the core can be locked.
 
+There are three rule sets to choose from. **Integral** by Peter Joseph is the start value: work earns quanta that fade, with 15% more for skilled and hard jobs, and nobody gets a step ahead. **Living Standard Tiers** is our own rule: the same living standard for everyone, and one step up for a breakthrough or a life's work, without quanta. **Both together** joins them, with the same pay for every hour. The rules below marked "Equal pay for every hour" and "One step up" belong to the tiers.
+
 ## Joining and leaving
 
 Anyone may join who accepts these rules before moving in.

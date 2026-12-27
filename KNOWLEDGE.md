@@ -4,8 +4,9 @@ Give this file to an AI such as Claude, together with `index.html` or `model.js`
 
 ## The idea
 
-- One city for 20,000 people, called Foundation, then many. It combines Peter Joseph's Integral (credits, decision system, federation), Jacque Fresco's round city and automation, and a two-tier rule by the brothers Aleksejs and Romuald Gruntmanis.
-- Two-tier rule: everyone lives at the same level. A breakthrough or a life's work lifts a person one step, until the whole city reaches that step. Nobody may take more than the written limit.
+- One city for 20,000 people, called Foundation, then many. It combines Peter Joseph's Integral (credits, decision system, federation), Jacque Fresco's round city and automation, and the Living Standard Tiers, a rule by the brothers Aleksejs and Romuald Gruntmanis.
+- Living Standard Tiers (called two-tier rule in the older test rounds): everyone lives at the same level. A breakthrough or a life's work lifts a person one tier early, until the whole city is there. Nobody may take more than the written limit.
+- Three rule sets since 27.12.2026. Integral is the start value: quanta that fade, 15% more for skilled and hard jobs, no step up. Both together: quanta that fade, the same pay for every hour, and the tiers. Living Standard Tiers alone: the tiers without any quanta. What the older rounds call the two-tier rule is mostly today's "both together".
 - Living standards stop at level 2 until all of humanity is there. Then everyone votes on level 3 or a shared goal such as exploring space.
 - Credits are called quanta. Every hour of work earns the same, whatever the job. A normal week brings everyone the same number, and people who choose extra hours (up to five a week, at most a fifth on top) earn more. After about ten years of extra hours they can be put forward for level 2. One quantum stands for one hour of somebody's work in what you buy, and has 100 bits. Basics are free. Quanta fade by 30% a year and cannot be traded.
 - Machines do the routine. Important questions go to people.
@@ -33,7 +34,7 @@ Main parts: `rehab1` (the rehabilitation centre), `grab` (a group that takes pow
 
 All results depend on the guesses in `ASSUMPTIONS.md`.
 
-- If nobody tries to get ahead, the two-tier rule and Integral give the same result: all of humanity in year 160 (first city in Germany, open world, middle of 100 futures, 24.12.2026, after the fix of the world map described below).
+- If nobody tries to get ahead, the Living Standard Tiers and Integral give the same result: all of humanity in year 160 (first city in Germany, open world, middle of 100 futures, 24.12.2026, after the fix of the world map described below).
 - If some always want more, about 6% of adults do it with the written limit and about 52% with Integral in year 25. All of humanity then comes in year 162 against 175, and if many towns stay away from an unfair city, in year 164 against 194.
 - More first cities help most. In a world as it is today: year 196 with one, year 159 with ten. With only new cities and no towns that switch: year 256 with one, year 207 with ten. In this world 92 to 94 of 100 futures with one first city get there, with ten all of them.
 - Recycled old cars and modernised old works change the middle year by about one year each. They cut what has to be bought outside much more than the time.
@@ -155,3 +156,16 @@ How people copy each other, how often towns vote yes, how fast a group gathers p
 ## Power and water in numbers (24 December 2026)
 
 Function `useOf` adds up what the city uses: about 10,000 kWh a person a year, all electric (Germany today: 526 TWh in 2025, about 6,300 a person, plus oil and gas), and 121 litres of drinking water a person a day (BDEW, 2023), of which 45 hot is a guess. The split between users is an estimate. Production comes from the same weekly balance that fills the batteries (`S.pm`, `S.pq`), and `S.eh` keeps yearly averages. The first fleet of robots (`fleet`, per 20,000 people) can be chosen next to the options. Each costs EUR 35,000. The side view shows both AIs and what each is doing (`AIS`).
+
+## The three rule sets compared, 27.12.2026 (TESTS_4.csv)
+
+The same 1,000 random mixes were played with Integral, with both together and with the Living Standard Tiers alone. Same place, people, human behaviour, dangers and dice. City of 2,000 people for 40 years, and ten futures of the world map for each.
+
+- Work well after 40 years: Integral 236, both together 401, tiers alone 234. Struggle: 27, 51, 30. Collapsed: 737, 548, 736. 169 mixes work with all three, 591 with none.
+- Pairs: 172 mixes work with both together but not with Integral alone, 7 the other way. 169 work with both together but not with the tiers alone, 2 the other way.
+- Working cities out of 100 when nobody tries to get ahead: 36, 40, 24. When some try and the wish fades: 18, 39, 23. When the wish stays: 4, 43, 23.
+- Integral's weak spot rests on the guess that a talk helps four times out of ten (a_talk). With nine out of ten, 100 of these mixes went from 8 to 37 working cities with Integral alone. Both together had 53 of the same 100.
+- Standard city, 20 runs each: 20, 20 and 19 work.
+- In the 169 good cities everyone reaches level 2 in year 29, 22 and 30 (middle values). Work a week: 15.9, 14.7 and 16.5 hours.
+- All of humanity, middle year: 192, 189, 189. On the world map the rules only matter through how unfair a city looks to others.
+- Guesses that favour one side: a step up motivates people (helps the tiers), and without quanta more people do little (hurts the tiers alone).

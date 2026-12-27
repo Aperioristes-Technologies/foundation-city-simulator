@@ -1,6 +1,6 @@
 # Foundation City Timeline Simulator
 
-A browser simulator of a moneyless city for 20,000 people, and of how the idea could spread to other countries. It combines Peter Joseph's Integral, the city design of Jacque Fresco and a two-tier rule by the brothers Aleksejs and Romuald Gruntmanis. The code was written with Claude, an AI by Anthropic.
+A browser simulator of a moneyless city for 20,000 people, and of how the idea could spread to other countries. It combines Peter Joseph's Integral, the city design of Jacque Fresco and the Living Standard Tiers, a rule by the brothers Aleksejs and Romuald Gruntmanis. You can run each of the two rule sets alone or both together. The code was written with Claude, an AI by Anthropic.
 
 It is a rough model built on guesses. It shows how the parts affect each other. It does not predict the future.
 
